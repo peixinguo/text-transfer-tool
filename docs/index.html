@@ -8,7 +8,7 @@
     :root {
       --bg: #efe4d2;
       --paper: #f7f2e8;
-      --panel: rgba(247, 242, 232, 0.84);
+      --panel: rgba(247, 242, 232, 0.86);
       --ink: #0b141f;
       --muted: #5e665f;
       --line: rgba(11, 20, 31, 0.12);
@@ -31,15 +31,13 @@
       font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
     }
 
-    body {
-      padding: 28px;
-    }
+    body { padding: 24px; }
 
     .shell {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -52,19 +50,17 @@
     }
 
     .hero {
-      min-height: calc(100svh - 56px);
-      border-radius: 32px;
-      padding: 34px;
+      border-radius: 30px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 20px;
       position: sticky;
-      top: 28px;
+      top: 24px;
       overflow: hidden;
     }
 
-    .hero::before,
-    .hero::after {
+    .hero::before, .hero::after {
       content: "";
       position: absolute;
       border-radius: 999px;
@@ -72,26 +68,22 @@
     }
 
     .hero::before {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(213, 92, 47, 0.22), transparent 68%);
-      right: -140px;
-      top: -90px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(213, 92, 47, 0.2), transparent 68%);
+      right: -120px; top: -80px;
     }
 
     .hero::after {
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(45, 106, 79, 0.18), transparent 70%);
-      left: -110px;
-      bottom: -120px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(45, 106, 79, 0.16), transparent 70%);
+      left: -100px; bottom: -100px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.06);
       color: var(--muted);
@@ -100,28 +92,23 @@
       font-size: 12px;
     }
 
-    h1 {
-      margin: 20px 0 10px;
-      max-width: 9ch;
-      font-size: clamp(48px, 7vw, 96px);
-      line-height: 0.96;
-      letter-spacing: -0.05em;
-    }
-
-    .hero-copy {
-      max-width: 24rem;
-      font-size: 17px;
-      line-height: 1.7;
-      color: rgba(11, 20, 31, 0.72);
+    .hero-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
     }
 
     .mode-switch {
-      display: inline-flex;
-      gap: 10px;
+      display: flex;
+      gap: 8px;
       padding: 6px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.05);
-      margin-top: 22px;
+      position: relative;
+      z-index: 1;
     }
 
     .mode-switch button,
@@ -133,53 +120,24 @@
       border: 0;
       cursor: pointer;
       font: inherit;
-      transition: transform 180ms ease, background 180ms ease, color 180ms ease, opacity 180ms ease;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease, opacity 160ms ease;
     }
 
     .mode-switch button {
+      flex: 1;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       color: var(--muted);
       background: transparent;
+      font-weight: 600;
     }
 
     .mode-switch button.is-active {
       background: var(--ink);
       color: var(--paper);
-      transform: translateY(-1px);
     }
 
-    .hero-grid {
-      margin-top: 36px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat {
-      padding: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 26px;
-      margin-bottom: 6px;
-      letter-spacing: -0.04em;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .workspace {
-      display: grid;
-      gap: 20px;
-    }
+    .workspace { display: grid; gap: 20px; }
 
     .panel {
       border-radius: var(--radius);
@@ -189,67 +147,91 @@
     .panel-header {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      align-items: end;
-      margin-bottom: 18px;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .panel h2 {
       margin: 0;
-      font-size: 26px;
+      font-size: 24px;
       letter-spacing: -0.04em;
     }
 
-    .panel p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .metric-row,
-    .button-row,
-    .meta-row {
+    .metric-row, .button-row, .meta-row, .control-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 12px;
+      gap: 8px 10px;
       align-items: center;
     }
 
     .meta-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 6px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.06);
       color: var(--muted);
       font-size: 13px;
     }
 
-    textarea,
-    .output,
-    .video-frame {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: rgba(255, 251, 245, 0.72);
-      border-radius: 22px;
+    .meta-pill.is-ok {
+      background: rgba(45, 106, 79, 0.14);
+      color: var(--accent-2);
+      font-weight: 600;
     }
 
-    textarea,
-    .output {
-      min-height: 220px;
-      padding: 18px 20px;
+    .meta-pill.is-pulse {
+      background: rgba(45, 106, 79, 0.24);
+      color: var(--accent-2);
+    }
+
+    textarea, .output, .video-frame {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 245, 0.76);
+      border-radius: 20px;
+    }
+
+    textarea, .output {
+      min-height: 150px;
+      padding: 14px 16px;
       resize: vertical;
-      font: 500 15px/1.7 "SF Mono", "Roboto Mono", "Menlo", monospace;
+      font: 500 14px/1.6 "SF Mono", "Roboto Mono", "Menlo", monospace;
       color: var(--ink);
     }
 
-    textarea:focus,
-    .button:focus,
-    .secondary-button:focus,
-    .ghost-button:focus,
-    button:focus,
-    input:focus {
+    .control-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 20, 31, 0.05);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .control-field select,
+    .inline-input {
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 245, 0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .inline-input {
+      min-width: 190px;
+      flex: 1 1 190px;
+      font-family: "SF Mono", "Roboto Mono", "Menlo", monospace;
+    }
+
+    textarea:focus, button:focus, input:focus, select:focus {
       outline: 2px solid rgba(213, 92, 47, 0.45);
       outline-offset: 2px;
     }
@@ -257,106 +239,154 @@
     .button, .secondary-button, .ghost-button,
     input[type="file"]::file-selector-button {
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
     }
 
-    .button {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .secondary-button {
-      background: var(--accent);
-      color: #fff8f2;
-    }
-
-    .ghost-button,
-    input[type="file"]::file-selector-button {
-      background: rgba(11, 20, 31, 0.06);
+    .button { background: var(--ink); color: var(--paper); }
+    .secondary-button { background: var(--accent); color: #fff8f2; }
+    .ghost-button, input[type="file"]::file-selector-button {
+      background: rgba(11, 20, 31, 0.07);
       color: var(--ink);
     }
 
-    .button:hover,
-    .secondary-button:hover,
-    .ghost-button:hover,
-    .mode-switch button:hover,
-    input[type="file"]::file-selector-button:hover {
+    .button:hover, .secondary-button:hover, .ghost-button:hover,
+    .mode-switch button:hover, input[type="file"]::file-selector-button:hover {
       transform: translateY(-1px);
     }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none !important;
-    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
 
     .qr-stage {
       display: grid;
-      grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
+      grid-template-columns: minmax(280px, 468px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
       margin-top: 18px;
     }
 
     .qr-frame {
-      background: #f5f1e8;
-      border-radius: 26px;
+      background: #ffffff;
+      border-radius: 24px;
       border: 1px solid rgba(11, 20, 31, 0.1);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 392px;
+      min-height: 360px;
     }
 
     #qr-canvas {
       max-width: 100%;
       height: auto;
-      border-radius: 16px;
+      border-radius: 8px;
+      image-rendering: pixelated;
     }
 
-    .callout {
-      padding: 18px 0 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(11, 20, 31, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 160ms ease;
+    }
+
+    .missing-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(213, 92, 47, 0.08);
+      border: 1px solid rgba(213, 92, 47, 0.22);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      display: grid;
+      gap: 8px;
+    }
+
+    .missing-list {
+      font-family: "SF Mono", "Roboto Mono", "Menlo", monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: rgba(11, 20, 31, 0.8);
+    }
+
+    .resend-box {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(11, 20, 31, 0.04);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
     }
 
     .video-frame {
       aspect-ratio: 4 / 3;
+      max-height: 380px;
       object-fit: cover;
       background: linear-gradient(135deg, rgba(11, 20, 31, 0.12), rgba(11, 20, 31, 0.03));
     }
 
-    .stack {
-      display: grid;
-      gap: 14px;
-    }
-
-    .output {
-      min-height: 180px;
-    }
+    .stack { display: grid; gap: 12px; }
 
     .support-note {
+      margin: 0;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.6;
     }
 
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .fullscreen-overlay canvas {
+      max-width: min(88vw, 80vh);
+      max-height: 80vh;
+      width: auto !important;
+      height: auto !important;
+      image-rendering: pixelated;
+    }
+
+    .fullscreen-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 28px;
+      bottom: 24px;
       transform: translate(-50%, 14px);
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      background: rgba(11, 20, 31, 0.9);
+      background: rgba(11, 20, 31, 0.92);
       color: var(--paper);
       opacity: 0;
       pointer-events: none;
       transition: opacity 180ms ease, transform 180ms ease;
       box-shadow: 0 10px 30px rgba(11, 20, 31, 0.2);
+      z-index: 200;
     }
 
     .toast.is-visible {
@@ -367,36 +397,30 @@
     [hidden] { display: none !important; }
 
     @media (max-width: 1024px) {
-      body { padding: 16px; }
+      body { padding: 14px; }
       .shell { grid-template-columns: 1fr; }
-      .hero {
-        min-height: auto;
-        position: relative;
-        top: 0;
-      }
+      .hero { position: relative; top: 0; padding: 18px 20px; }
       .qr-stage { grid-template-columns: 1fr; }
+      .qr-frame { min-height: 300px; }
     }
 
     @media (max-width: 640px) {
-      .hero, .panel { padding: 20px; border-radius: 24px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      h1 { font-size: clamp(42px, 18vw, 72px); }
-      .panel-header { align-items: start; flex-direction: column; }
-      .mode-switch { width: 100%; justify-content: space-between; }
-      .mode-switch button { flex: 1; text-align: center; }
+      .panel { padding: 18px; border-radius: 22px; }
+      .mode-switch { width: 100%; }
     }
   </style>
 </head>
 <body>
   <main class="shell">
     <section class="hero">
-      <div>
-        <div class="eyebrow">TXT QR / offline relay</div>
-        <div class="mode-switch" aria-label="模式切换">
-          <button type="button" data-mode="send" class="is-active">发送</button>
-          <button type="button" data-mode="receive">接收</button>
-        </div>
+      <div class="eyebrow">TXT QR v2 · Fountain + Base45</div>
+      <div class="mode-switch" aria-label="模式切换">
+        <button type="button" data-mode="send" class="is-active">发送</button>
+        <button type="button" data-mode="receive">接收</button>
       </div>
+      <p class="hero-note">
+        <strong>喷泉模式（默认）</strong>：先播 1..K 原始帧，播完后自动续播修复帧。手机中途漏扫任意几张，只需继续多扫几张修复帧即可自动解出完整内容，无需重头再扫。
+      </p>
     </section>
 
     <section class="workspace">
@@ -406,31 +430,76 @@
           <div class="metric-row">
             <span class="meta-pill">字符 <strong id="char-count">0</strong></span>
             <span class="meta-pill">字节 <strong id="byte-count">0</strong></span>
+            <span class="meta-pill" id="loaded-file-pill" hidden></span>
           </div>
         </div>
 
-        <textarea id="text-input" placeholder="粘贴要传输的文本。"></textarea>
+        <textarea id="text-input" placeholder="粘贴要传输的文本，或点击下方「导入文件」直接读取大 JSON / TXT 文件。"></textarea>
 
-        <div class="button-row" style="margin-top:16px;">
+        <div class="control-bar" style="margin-top:12px;">
+          <label class="control-field">
+            模式
+            <select id="protocol-select">
+              <option value="fountain" selected>喷泉模式（漏扫自动修复）</option>
+              <option value="legacy">兼容分片（旧版 TXTQR2）</option>
+            </select>
+          </label>
+          <label class="control-field">
+            密度
+            <select id="density-select">
+              <option value="safe">稳健（V14 · 纠错M）</option>
+              <option value="balanced" selected>标准（V18 · 纠错L）</option>
+              <option value="dense">高密（V22 · 纠错L，张数最少）</option>
+            </select>
+          </label>
+          <label class="control-field">
+            轮播速度
+            <select id="speed-select">
+              <option value="180">极速 180ms</option>
+              <option value="260" selected>快速 260ms</option>
+              <option value="380">标准 380ms</option>
+              <option value="550">稳妥 550ms</option>
+              <option value="750">慢速 750ms</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row" style="margin-top:12px;">
           <button type="button" class="secondary-button" id="generate-button">生成二维码</button>
+          <button type="button" class="ghost-button" id="import-file-button">导入文件</button>
+          <input id="text-file-input" type="file" accept=".txt,.json,.csv,.md,.log,text/*" hidden>
           <button type="button" class="ghost-button" id="clear-input-button">清空</button>
         </div>
 
         <div class="qr-stage">
           <div class="qr-frame">
-            <canvas id="qr-canvas" width="360" height="360"></canvas>
+            <canvas id="qr-canvas" width="440" height="440"></canvas>
           </div>
           <div class="stack">
             <div class="meta-row">
               <span class="meta-pill" id="packet-meta">等待生成</span>
               <span class="meta-pill" id="session-info">等待生成</span>
             </div>
-            <p id="packet-hint" class="support-note" hidden></p>
+            <div class="progress-track">
+              <div class="progress-fill" id="send-progress"></div>
+            </div>
+            <p id="packet-hint" class="support-note">支持 Base45 高密编码、实时调速与全屏放大显示。</p>
             <div class="button-row">
+              <button type="button" class="button" id="auto-button" disabled>自动轮播</button>
               <button type="button" class="ghost-button" id="prev-button" disabled>上一张</button>
               <button type="button" class="ghost-button" id="next-button" disabled>下一张</button>
-              <button type="button" class="button" id="auto-button" disabled>自动轮播</button>
-              <button type="button" class="ghost-button" id="copy-packet-button" disabled>复制内容</button>
+              <button type="button" class="ghost-button" id="restart-button" disabled>回第1张</button>
+              <button type="button" class="ghost-button" id="fullscreen-button" disabled>放大全屏</button>
+              <button type="button" class="ghost-button" id="copy-packet-button" disabled>复制当前帧</button>
+            </div>
+
+            <div class="resend-box" id="resend-box" hidden>
+              <span class="support-note"><strong>指定分片补发</strong>（可选，输入缺失编号，如 <code>12,88,203-205</code>）：</span>
+              <div class="button-row">
+                <input id="resend-input" class="inline-input" type="text" placeholder="例如：12, 45, 88-92">
+                <button type="button" class="ghost-button" id="apply-resend-button">只播指定分片</button>
+                <button type="button" class="ghost-button" id="clear-resend-button" hidden>恢复全量播发</button>
+              </div>
             </div>
           </div>
         </div>
@@ -451,7 +520,7 @@
           <div class="button-row">
             <button type="button" class="secondary-button" id="start-camera-button">启动摄像头</button>
             <button type="button" class="ghost-button" id="stop-camera-button" disabled>停止摄像头</button>
-            <input id="image-input" type="file" accept="image/*">
+            <input id="image-input" type="file" accept="image/*" multiple>
             <button type="button" class="ghost-button" id="image-decode-button">识别图片</button>
           </div>
 
@@ -460,17 +529,38 @@
             <span class="meta-pill" id="session-info-receive">等待扫码</span>
           </div>
 
+          <div class="progress-track">
+            <div class="progress-fill" id="receive-progress"></div>
+          </div>
+
+          <div class="missing-box" id="missing-box" hidden>
+            <div class="button-row" style="justify-content:space-between;">
+              <strong id="missing-title">缺失分片</strong>
+              <button type="button" class="ghost-button" id="copy-missing-button" style="padding:5px 12px;font-size:12px;">复制缺失编号</button>
+            </div>
+            <div class="missing-list" id="missing-list"></div>
+          </div>
+
           <textarea id="result-output" class="output" readonly placeholder="收到的文本会显示在这里。"></textarea>
 
           <div class="button-row">
             <button type="button" class="button" id="copy-result-button">复制结果</button>
-            <button type="button" class="ghost-button" id="download-result-button">导出 txt</button>
+            <button type="button" class="ghost-button" id="download-result-button">导出文件</button>
             <button type="button" class="ghost-button" id="clear-receive-button">清空</button>
           </div>
         </div>
       </section>
     </section>
   </main>
+
+  <div class="fullscreen-overlay" id="fullscreen-overlay" hidden>
+    <canvas id="fullscreen-canvas" width="640" height="640"></canvas>
+    <div class="fullscreen-bar">
+      <span class="meta-pill" id="fullscreen-meta">等待生成</span>
+      <button type="button" class="button" id="fullscreen-auto-button">停止轮播</button>
+      <button type="button" class="ghost-button" id="fullscreen-close-button">退出全屏 (Esc)</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -481,6 +571,9 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  };
   var __commonJS = (cb, mod) => function __require() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
@@ -501,18 +594,18 @@
     mod
   ));
 
-  // node_modules/qrcode/lib/can-promise.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/can-promise.js
   var require_can_promise = __commonJS({
-    "node_modules/qrcode/lib/can-promise.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/can-promise.js"(exports, module) {
       module.exports = function() {
         return typeof Promise === "function" && Promise.prototype && Promise.prototype.then;
       };
     }
   });
 
-  // node_modules/qrcode/lib/core/utils.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/utils.js
   var require_utils = __commonJS({
-    "node_modules/qrcode/lib/core/utils.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/utils.js"(exports) {
       var toSJISFunction;
       var CODEWORDS_COUNT = [
         0,
@@ -589,9 +682,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/error-correction-level.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/error-correction-level.js
   var require_error_correction_level = __commonJS({
-    "node_modules/qrcode/lib/core/error-correction-level.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/error-correction-level.js"(exports) {
       exports.L = { bit: 1 };
       exports.M = { bit: 0 };
       exports.Q = { bit: 3 };
@@ -634,9 +727,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/bit-buffer.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/bit-buffer.js
   var require_bit_buffer = __commonJS({
-    "node_modules/qrcode/lib/core/bit-buffer.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/bit-buffer.js"(exports, module) {
       function BitBuffer() {
         this.buffer = [];
         this.length = 0;
@@ -669,9 +762,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/bit-matrix.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/bit-matrix.js
   var require_bit_matrix = __commonJS({
-    "node_modules/qrcode/lib/core/bit-matrix.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/bit-matrix.js"(exports, module) {
       function BitMatrix(size) {
         if (!size || size < 1) {
           throw new Error("BitMatrix size must be defined and greater than 0");
@@ -698,9 +791,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/alignment-pattern.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/alignment-pattern.js
   var require_alignment_pattern = __commonJS({
-    "node_modules/qrcode/lib/core/alignment-pattern.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/alignment-pattern.js"(exports) {
       var getSymbolSize = require_utils().getSymbolSize;
       exports.getRowColCoords = function getRowColCoords(version) {
         if (version === 1) return [];
@@ -733,9 +826,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/finder-pattern.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/finder-pattern.js
   var require_finder_pattern = __commonJS({
-    "node_modules/qrcode/lib/core/finder-pattern.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/finder-pattern.js"(exports) {
       var getSymbolSize = require_utils().getSymbolSize;
       var FINDER_PATTERN_SIZE = 7;
       exports.getPositions = function getPositions(version) {
@@ -752,9 +845,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/mask-pattern.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/mask-pattern.js
   var require_mask_pattern = __commonJS({
-    "node_modules/qrcode/lib/core/mask-pattern.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/mask-pattern.js"(exports) {
       exports.Patterns = {
         PATTERN000: 0,
         PATTERN001: 1,
@@ -894,9 +987,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/error-correction-code.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/error-correction-code.js
   var require_error_correction_code = __commonJS({
-    "node_modules/qrcode/lib/core/error-correction-code.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/error-correction-code.js"(exports) {
       var ECLevel = require_error_correction_level();
       var EC_BLOCKS_TABLE = [
         // L  M  Q  H
@@ -1255,9 +1348,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/galois-field.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/galois-field.js
   var require_galois_field = __commonJS({
-    "node_modules/qrcode/lib/core/galois-field.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/galois-field.js"(exports) {
       var EXP_TABLE = new Uint8Array(512);
       var LOG_TABLE = new Uint8Array(256);
       (function initTables() {
@@ -1288,9 +1381,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/polynomial.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/polynomial.js
   var require_polynomial = __commonJS({
-    "node_modules/qrcode/lib/core/polynomial.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/polynomial.js"(exports) {
       var GF = require_galois_field();
       exports.mul = function mul(p1, p2) {
         const coeff = new Uint8Array(p1.length + p2.length - 1);
@@ -1324,9 +1417,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/reed-solomon-encoder.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/reed-solomon-encoder.js
   var require_reed_solomon_encoder = __commonJS({
-    "node_modules/qrcode/lib/core/reed-solomon-encoder.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/reed-solomon-encoder.js"(exports, module) {
       var Polynomial = require_polynomial();
       function ReedSolomonEncoder(degree) {
         this.genPoly = void 0;
@@ -1356,18 +1449,18 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/version-check.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/version-check.js
   var require_version_check = __commonJS({
-    "node_modules/qrcode/lib/core/version-check.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/version-check.js"(exports) {
       exports.isValid = function isValid(version) {
         return !isNaN(version) && version >= 1 && version <= 40;
       };
     }
   });
 
-  // node_modules/qrcode/lib/core/regex.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/regex.js
   var require_regex = __commonJS({
-    "node_modules/qrcode/lib/core/regex.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/regex.js"(exports) {
       var numeric = "[0-9]+";
       var alphanumeric = "[A-Z $%*+\\-./:]+";
       var kanji = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
@@ -1393,9 +1486,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/mode.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/mode.js
   var require_mode = __commonJS({
-    "node_modules/qrcode/lib/core/mode.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/mode.js"(exports) {
       var VersionCheck = require_version_check();
       var Regex = require_regex();
       exports.NUMERIC = {
@@ -1474,9 +1567,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/version.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/version.js
   var require_version = __commonJS({
-    "node_modules/qrcode/lib/core/version.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/version.js"(exports) {
       var Utils = require_utils();
       var ECCode = require_error_correction_code();
       var ECLevel = require_error_correction_level();
@@ -1569,9 +1662,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/format-info.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/format-info.js
   var require_format_info = __commonJS({
-    "node_modules/qrcode/lib/core/format-info.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/format-info.js"(exports) {
       var Utils = require_utils();
       var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
       var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
@@ -1587,9 +1680,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/numeric-data.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/numeric-data.js
   var require_numeric_data = __commonJS({
-    "node_modules/qrcode/lib/core/numeric-data.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/numeric-data.js"(exports, module) {
       var Mode = require_mode();
       function NumericData(data) {
         this.mode = Mode.NUMERIC;
@@ -1622,9 +1715,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/alphanumeric-data.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/alphanumeric-data.js
   var require_alphanumeric_data = __commonJS({
-    "node_modules/qrcode/lib/core/alphanumeric-data.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/alphanumeric-data.js"(exports, module) {
       var Mode = require_mode();
       var ALPHA_NUM_CHARS = [
         "0",
@@ -1701,9 +1794,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/byte-data.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/byte-data.js
   var require_byte_data = __commonJS({
-    "node_modules/qrcode/lib/core/byte-data.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/byte-data.js"(exports, module) {
       var Mode = require_mode();
       function ByteData(data) {
         this.mode = Mode.BYTE;
@@ -1731,9 +1824,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/kanji-data.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/kanji-data.js
   var require_kanji_data = __commonJS({
-    "node_modules/qrcode/lib/core/kanji-data.js"(exports, module) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/kanji-data.js"(exports, module) {
       var Mode = require_mode();
       var Utils = require_utils();
       function KanjiData(data) {
@@ -1770,9 +1863,9 @@
     }
   });
 
-  // node_modules/dijkstrajs/dijkstra.js
+  // ../text-transfer-tool/node_modules/dijkstrajs/dijkstra.js
   var require_dijkstra = __commonJS({
-    "node_modules/dijkstrajs/dijkstra.js"(exports, module) {
+    "../text-transfer-tool/node_modules/dijkstrajs/dijkstra.js"(exports, module) {
       "use strict";
       var dijkstra = {
         single_source_shortest_paths: function(graph, s, d) {
@@ -1871,9 +1964,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/segments.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/segments.js
   var require_segments = __commonJS({
-    "node_modules/qrcode/lib/core/segments.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/segments.js"(exports) {
       var Mode = require_mode();
       var NumericData = require_numeric_data();
       var AlphanumericData = require_alphanumeric_data();
@@ -2057,9 +2150,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/core/qrcode.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/core/qrcode.js
   var require_qrcode = __commonJS({
-    "node_modules/qrcode/lib/core/qrcode.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/core/qrcode.js"(exports) {
       var Utils = require_utils();
       var ECLevel = require_error_correction_level();
       var BitBuffer = require_bit_buffer();
@@ -2318,9 +2411,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/renderer/utils.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/renderer/utils.js
   var require_utils2 = __commonJS({
-    "node_modules/qrcode/lib/renderer/utils.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/renderer/utils.js"(exports) {
       function hex2rgba(hex) {
         if (typeof hex === "number") {
           hex = hex.toString();
@@ -2398,9 +2491,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/renderer/canvas.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/renderer/canvas.js
   var require_canvas = __commonJS({
-    "node_modules/qrcode/lib/renderer/canvas.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/renderer/canvas.js"(exports) {
       var Utils = require_utils2();
       function clearCanvas(ctx, canvas, size) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2451,9 +2544,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/renderer/svg-tag.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/renderer/svg-tag.js
   var require_svg_tag = __commonJS({
-    "node_modules/qrcode/lib/renderer/svg-tag.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/renderer/svg-tag.js"(exports) {
       var Utils = require_utils2();
       function getColorAttrib(color, attrib) {
         const alpha = color.a / 255;
@@ -2509,9 +2602,9 @@
     }
   });
 
-  // node_modules/qrcode/lib/browser.js
+  // ../text-transfer-tool/node_modules/qrcode/lib/browser.js
   var require_browser = __commonJS({
-    "node_modules/qrcode/lib/browser.js"(exports) {
+    "../text-transfer-tool/node_modules/qrcode/lib/browser.js"(exports) {
       var canPromise = require_can_promise();
       var QRCode = require_qrcode();
       var CanvasRenderer = require_canvas();
@@ -2579,9 +2672,9 @@
     }
   });
 
-  // node_modules/jsqr/dist/jsQR.js
+  // ../text-transfer-tool/node_modules/jsqr/dist/jsQR.js
   var require_jsQR = __commonJS({
-    "node_modules/jsqr/dist/jsQR.js"(exports, module) {
+    "../text-transfer-tool/node_modules/jsqr/dist/jsQR.js"(exports, module) {
       (function webpackUniversalModuleDefinition(root, factory) {
         if (typeof exports === "object" && typeof module === "object")
           module.exports = factory();
@@ -12598,30 +12691,425 @@
     }
   });
 
-  // src/app.js
+  // ../text-transfer-tool/src/fountain.js
+  function encodeBase45(bytes) {
+    const out = [];
+    for (let i = 0; i < bytes.length; i += 2) {
+      if (i + 1 < bytes.length) {
+        let x = bytes[i] << 8 | bytes[i + 1];
+        const c = x % 45;
+        x = Math.floor(x / 45);
+        const b = x % 45;
+        const a = Math.floor(x / 45);
+        out.push(BASE45_CHARSET[c], BASE45_CHARSET[b], BASE45_CHARSET[a]);
+      } else {
+        const x = bytes[i];
+        const b = x % 45;
+        const a = Math.floor(x / 45);
+        out.push(BASE45_CHARSET[b], BASE45_CHARSET[a]);
+      }
+    }
+    return out.join("");
+  }
+  function decodeBase45(str) {
+    const len = str.length;
+    if (len % 3 === 1) {
+      throw new Error("Base45 \u957F\u5EA6\u65E0\u6548");
+    }
+    const out = new Uint8Array(Math.floor(len / 3) * 2 + (len % 3 === 2 ? 1 : 0));
+    let outPos = 0;
+    for (let i = 0; i < len; i += 3) {
+      const c = str.charCodeAt(i) < 128 ? BASE45_DECODE[str.charCodeAt(i)] : -1;
+      const b = str.charCodeAt(i + 1) < 128 ? BASE45_DECODE[str.charCodeAt(i + 1)] : -1;
+      if (c < 0 || b < 0) {
+        throw new Error("Base45 \u5305\u542B\u975E\u6CD5\u5B57\u7B26");
+      }
+      if (i + 2 < len) {
+        const a = str.charCodeAt(i + 2) < 128 ? BASE45_DECODE[str.charCodeAt(i + 2)] : -1;
+        if (a < 0) {
+          throw new Error("Base45 \u5305\u542B\u975E\u6CD5\u5B57\u7B26");
+        }
+        const x = c + b * 45 + a * 45 * 45;
+        if (x > 65535) {
+          throw new Error("Base45 \u6570\u503C\u8D8A\u754C");
+        }
+        out[outPos] = x >> 8 & 255;
+        out[outPos + 1] = x & 255;
+        outPos += 2;
+      } else {
+        const x = c + b * 45;
+        if (x > 255) {
+          throw new Error("Base45 \u5C3E\u5B57\u8282\u8D8A\u754C");
+        }
+        out[outPos] = x;
+        outPos += 1;
+      }
+    }
+    return out;
+  }
+  function crc32Hex(bytes) {
+    let crc = 4294967295;
+    for (let i = 0; i < bytes.length; i += 1) {
+      crc = CRC32_TABLE[(crc ^ bytes[i]) & 255] ^ crc >>> 8;
+    }
+    return ((crc ^ 4294967295) >>> 0).toString(16).toUpperCase().padStart(8, "0");
+  }
+  function hashSeed(text) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function next() {
+      a = a + 1831565813 >>> 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function packetBlockIndices(transferId, seq, k) {
+    if (k <= 1) {
+      return [0];
+    }
+    if (seq < k) {
+      return [seq];
+    }
+    const baseSeed = hashSeed(`${transferId}:${k}:${seq}`);
+    const rng = createRng(baseSeed);
+    const picked = [];
+    for (let i = 0; i < k; i += 1) {
+      if (rng() < 0.5) {
+        picked.push(i);
+      }
+    }
+    if (picked.length === 0) {
+      picked.push(seq % k);
+    }
+    return picked;
+  }
+  function xorInto(target, source) {
+    for (let i = 0; i < target.length; i += 1) {
+      target[i] ^= source[i];
+    }
+  }
+  function parseFountainPacket(raw) {
+    if (!raw || !raw.startsWith("TXTF1:")) {
+      return null;
+    }
+    const fields = [];
+    let cursor = 0;
+    for (let i = 0; i < 7; i += 1) {
+      const sep = raw.indexOf(":", cursor);
+      if (sep < 0) {
+        return null;
+      }
+      fields.push(raw.slice(cursor, sep));
+      cursor = sep + 1;
+    }
+    const payload = raw.slice(cursor);
+    const [protocol, transferId, seqStr, kStr, byteLenStr, crc, codec] = fields;
+    const seq = Number.parseInt(seqStr, 10);
+    const k = Number.parseInt(kStr, 10);
+    const byteLen = Number.parseInt(byteLenStr, 10);
+    if (protocol !== "TXTF1" || !transferId || !Number.isInteger(seq) || seq < 0 || !Number.isInteger(k) || k < 1 || !Number.isInteger(byteLen) || byteLen < 1 || codec !== "G" && codec !== "R" || !payload) {
+      return null;
+    }
+    return { protocol, transferId, seq, k, byteLen, crc, codec, payload };
+  }
+  function parseFrameSelection(input, maxIndex) {
+    if (!input || !input.trim()) {
+      return [];
+    }
+    const picked = /* @__PURE__ */ new Set();
+    const tokens = input.split(/[\s,，;；、]+/).filter(Boolean);
+    for (const token of tokens) {
+      const rangeMatch = token.match(/^(\d+)\s*[-~—]\s*(\d+)$/);
+      if (rangeMatch) {
+        let a = Number.parseInt(rangeMatch[1], 10);
+        let b = Number.parseInt(rangeMatch[2], 10);
+        if (a > b) {
+          [a, b] = [b, a];
+        }
+        for (let i = Math.max(1, a); i <= Math.min(maxIndex, b); i += 1) {
+          picked.add(i);
+        }
+      } else if (/^\d+$/.test(token)) {
+        const n = Number.parseInt(token, 10);
+        if (n >= 1 && n <= maxIndex) {
+          picked.add(n);
+        }
+      }
+    }
+    return Array.from(picked).sort((a, b) => a - b);
+  }
+  var BASE45_CHARSET, BASE45_DECODE, CRC32_TABLE, FountainEncoder, FountainDecoder;
+  var init_fountain = __esm({
+    "../text-transfer-tool/src/fountain.js"() {
+      BASE45_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+      BASE45_DECODE = new Int16Array(128).fill(-1);
+      for (let i = 0; i < BASE45_CHARSET.length; i += 1) {
+        BASE45_DECODE[BASE45_CHARSET.charCodeAt(i)] = i;
+      }
+      CRC32_TABLE = new Uint32Array(256);
+      for (let i = 0; i < 256; i += 1) {
+        let c = i;
+        for (let k = 0; k < 8; k += 1) {
+          c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+        }
+        CRC32_TABLE[i] = c >>> 0;
+      }
+      FountainEncoder = class {
+        constructor(bytes, blockSize, transferId, codec) {
+          this.bytes = bytes;
+          this.byteLen = bytes.length;
+          this.blockSize = blockSize;
+          this.k = Math.max(1, Math.ceil(bytes.length / blockSize));
+          this.transferId = transferId;
+          this.codec = codec;
+          this.crc = crc32Hex(bytes);
+          this.blocks = new Array(this.k);
+          for (let i = 0; i < this.k; i += 1) {
+            const block = new Uint8Array(blockSize);
+            const start = i * blockSize;
+            const slice = bytes.subarray(start, Math.min(start + blockSize, bytes.length));
+            block.set(slice);
+            this.blocks[i] = block;
+          }
+        }
+        encodePacket(seq) {
+          const indices = packetBlockIndices(this.transferId, seq, this.k);
+          const buf = new Uint8Array(this.blockSize);
+          for (let i = 0; i < indices.length; i += 1) {
+            xorInto(buf, this.blocks[indices[i]]);
+          }
+          const payload = encodeBase45(buf);
+          const text = `TXTF1:${this.transferId}:${seq}:${this.k}:${this.byteLen}:${this.crc}:${this.codec}:${payload}`;
+          return {
+            seq,
+            indices,
+            text,
+            isRepair: seq >= this.k
+          };
+        }
+      };
+      FountainDecoder = class {
+        constructor({ transferId, k, byteLen, crc, codec }) {
+          this.transferId = transferId;
+          this.k = k;
+          this.byteLen = byteLen;
+          this.crc = crc;
+          this.codec = codec;
+          this.decoded = new Array(k).fill(null);
+          this.decodedCount = 0;
+          this.pivots = /* @__PURE__ */ new Map();
+          this.seenSeqs = /* @__PURE__ */ new Set();
+          this.receivedCount = 0;
+          this.repairCount = 0;
+        }
+        get pendingCount() {
+          return this.pivots.size;
+        }
+        get rank() {
+          return this.decodedCount + this.pivots.size;
+        }
+        _firstBit(mask) {
+          let idx = 0;
+          let m = mask;
+          while ((m & 0xffffffffn) === 0n) {
+            m >>= 32n;
+            idx += 32;
+          }
+          let low = Number(m & 0xffffffffn);
+          while ((low & 1) === 0) {
+            low >>>= 1;
+            idx += 1;
+          }
+          return idx;
+        }
+        addPacket(packet) {
+          if (this.seenSeqs.has(packet.seq)) {
+            return { added: false, solvedNow: 0, done: this.isDone() };
+          }
+          const data = decodeBase45(packet.payload);
+          this.seenSeqs.add(packet.seq);
+          this.receivedCount += 1;
+          if (packet.seq >= this.k) {
+            this.repairCount += 1;
+          }
+          const indices = packetBlockIndices(this.transferId, packet.seq, this.k);
+          let mask = 0n;
+          for (let i = 0; i < indices.length; i += 1) {
+            const idx = indices[i];
+            if (this.decoded[idx]) {
+              xorInto(data, this.decoded[idx]);
+            } else {
+              mask |= 1n << BigInt(idx);
+            }
+          }
+          if (mask === 0n) {
+            return { added: true, solvedNow: 0, done: this.isDone() };
+          }
+          while (mask !== 0n) {
+            const lead = this._firstBit(mask);
+            const pivot = this.pivots.get(lead);
+            if (!pivot) {
+              this.pivots.set(lead, { mask, data });
+              break;
+            }
+            mask ^= pivot.mask;
+            xorInto(data, pivot.data);
+          }
+          if (mask === 0n) {
+            return { added: true, solvedNow: 0, done: this.isDone() };
+          }
+          const beforeDecoded = this.decodedCount;
+          if ((mask & mask - 1n) === 0n) {
+            const onlyIdx = this._firstBit(mask);
+            const row = this.pivots.get(onlyIdx);
+            this.pivots.delete(onlyIdx);
+            this.decoded[onlyIdx] = row.data;
+            this.decodedCount += 1;
+            this._reducePivotsWithDecoded(onlyIdx);
+          }
+          if (this.decodedCount + this.pivots.size === this.k && this.pivots.size > 0) {
+            this._backSubstituteAll();
+          }
+          return { added: true, solvedNow: this.decodedCount - beforeDecoded, done: this.isDone() };
+        }
+        _reducePivotsWithDecoded(solvedIdx) {
+          const queue = [solvedIdx];
+          while (queue.length > 0 && this.pivots.size > 0) {
+            const idx = queue.shift();
+            const bit = 1n << BigInt(idx);
+            const block = this.decoded[idx];
+            const moved = [];
+            for (const [lead, row] of this.pivots.entries()) {
+              if ((row.mask & bit) !== 0n) {
+                row.mask ^= bit;
+                xorInto(row.data, block);
+                if (row.mask === 0n) {
+                  this.pivots.delete(lead);
+                } else if ((row.mask & row.mask - 1n) === 0n) {
+                  const solved = this._firstBit(row.mask);
+                  this.pivots.delete(lead);
+                  if (!this.decoded[solved]) {
+                    this.decoded[solved] = row.data;
+                    this.decodedCount += 1;
+                    queue.push(solved);
+                  }
+                } else if (this._firstBit(row.mask) !== lead) {
+                  this.pivots.delete(lead);
+                  moved.push(row);
+                }
+              }
+            }
+            for (const row of moved) {
+              let m = row.mask;
+              const d = row.data;
+              while (m !== 0n) {
+                const lead = this._firstBit(m);
+                const existing = this.pivots.get(lead);
+                if (!existing) {
+                  this.pivots.set(lead, { mask: m, data: d });
+                  break;
+                }
+                m ^= existing.mask;
+                xorInto(d, existing.data);
+              }
+            }
+          }
+        }
+        _backSubstituteAll() {
+          const leads = Array.from(this.pivots.keys()).sort((a, b) => b - a);
+          for (const lead of leads) {
+            const row = this.pivots.get(lead);
+            let m = row.mask ^ 1n << BigInt(lead);
+            while (m !== 0n) {
+              const other = this._firstBit(m);
+              if (this.decoded[other]) {
+                xorInto(row.data, this.decoded[other]);
+              }
+              m ^= 1n << BigInt(other);
+            }
+            this.decoded[lead] = row.data;
+            this.decodedCount += 1;
+            this.pivots.delete(lead);
+          }
+        }
+        isDone() {
+          return this.decodedCount === this.k;
+        }
+        missingIndices() {
+          const missing = [];
+          for (let i = 0; i < this.k; i += 1) {
+            if (!this.decoded[i]) {
+              missing.push(i + 1);
+            }
+          }
+          return missing;
+        }
+        assemble() {
+          if (!this.isDone()) {
+            throw new Error("\u6570\u636E\u5757\u5C1A\u672A\u6536\u9F50");
+          }
+          const blockSize = this.decoded[0].length;
+          const out = new Uint8Array(this.byteLen);
+          let offset = 0;
+          for (let i = 0; i < this.k; i += 1) {
+            const remaining = this.byteLen - offset;
+            const take = Math.min(blockSize, remaining);
+            out.set(this.decoded[i].subarray(0, take), offset);
+            offset += take;
+          }
+          const actualCrc = crc32Hex(out);
+          if (this.crc && actualCrc !== this.crc) {
+            throw new Error(`CRC \u6821\u9A8C\u5931\u8D25 (${actualCrc} != ${this.crc})\uFF0C\u8BF7\u91CD\u65B0\u626B\u63CF\u3002`);
+          }
+          return out;
+        }
+      };
+    }
+  });
+
+  // ../text-transfer-tool/src/app.js
   var require_app = __commonJS({
-    "src/app.js"() {
+    "../text-transfer-tool/src/app.js"() {
       var import_qrcode = __toESM(require_browser());
       var import_jsqr = __toESM(require_jsQR());
-      var PROTOCOL = "TXTQR1";
-      var COMPRESSED_PROTOCOL = "TXTQR2";
+      init_fountain();
+      var LEGACY_PROTOCOL = "TXTQR1";
+      var LEGACY_COMPRESSED_PROTOCOL = "TXTQR2";
       var CODEC_RAW = "raw";
       var CODEC_GZIP = "gz";
-      var MAX_QR_VERSION = 16;
-      var CHUNK_ECC_LEVELS = ["M", "L"];
-      var SINGLE_ECC_LEVELS = ["M", "L"];
-      var AUTO_ADVANCE_MS = 700;
+      var PREVIEW_LIMIT = 2e5;
+      var PREVIEW_SLICE = 12e3;
+      var DENSITY_PRESETS = {
+        safe: { maxVersion: 14, ecc: "M", label: "V14\xB7M" },
+        balanced: { maxVersion: 18, ecc: "L", label: "V18\xB7L" },
+        dense: { maxVersion: 22, ecc: "L", label: "V22\xB7L" }
+      };
       function isMobileDevice() {
         return window.matchMedia("(max-width: 1024px)").matches || navigator.maxTouchPoints > 0 && /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       }
       var state = {
-        packets: [],
-        packetIndex: 0,
+        loadedText: null,
+        loadedFileName: "",
+        sender: null,
+        // { mode, ecc, compression, packets?, encoder?, k?, seq, subset, subsetPos, currentText }
         autoTimer: null,
+        isFullscreen: false,
         stream: null,
         scanTimer: null,
+        scanInFlight: false,
+        cachedDetector: null,
         lastScanValue: "",
-        scanSession: null
+        scanSession: null,
+        // { kind: 'fountain' | 'legacy', ... }
+        receivedText: ""
       };
       var els = {
         modeButtons: Array.from(document.querySelectorAll("[data-mode]")),
@@ -12629,17 +13117,40 @@
         textInput: document.getElementById("text-input"),
         charCount: document.getElementById("char-count"),
         byteCount: document.getElementById("byte-count"),
+        loadedFilePill: document.getElementById("loaded-file-pill"),
+        protocolSelect: document.getElementById("protocol-select"),
+        densitySelect: document.getElementById("density-select"),
+        speedSelect: document.getElementById("speed-select"),
         generateButton: document.getElementById("generate-button"),
+        importFileButton: document.getElementById("import-file-button"),
+        textFileInput: document.getElementById("text-file-input"),
         clearInputButton: document.getElementById("clear-input-button"),
         qrCanvas: document.getElementById("qr-canvas"),
         packetMeta: document.getElementById("packet-meta"),
         packetHint: document.getElementById("packet-hint"),
+        sendSessionInfo: document.getElementById("session-info"),
+        sendProgress: document.getElementById("send-progress"),
         prevButton: document.getElementById("prev-button"),
         nextButton: document.getElementById("next-button"),
         autoButton: document.getElementById("auto-button"),
+        restartButton: document.getElementById("restart-button"),
+        fullscreenButton: document.getElementById("fullscreen-button"),
         copyPacketButton: document.getElementById("copy-packet-button"),
-        sendSessionInfo: document.getElementById("session-info"),
+        resendBox: document.getElementById("resend-box"),
+        resendInput: document.getElementById("resend-input"),
+        applyResendButton: document.getElementById("apply-resend-button"),
+        clearResendButton: document.getElementById("clear-resend-button"),
+        fullscreenOverlay: document.getElementById("fullscreen-overlay"),
+        fullscreenCanvas: document.getElementById("fullscreen-canvas"),
+        fullscreenMeta: document.getElementById("fullscreen-meta"),
+        fullscreenAutoButton: document.getElementById("fullscreen-auto-button"),
+        fullscreenCloseButton: document.getElementById("fullscreen-close-button"),
         receiveSessionInfo: document.getElementById("session-info-receive"),
+        receiveProgress: document.getElementById("receive-progress"),
+        missingBox: document.getElementById("missing-box"),
+        missingTitle: document.getElementById("missing-title"),
+        missingList: document.getElementById("missing-list"),
+        copyMissingButton: document.getElementById("copy-missing-button"),
         resultMeta: document.getElementById("result-meta"),
         resultOutput: document.getElementById("result-output"),
         copyResultButton: document.getElementById("copy-result-button"),
@@ -12662,11 +13173,29 @@
           panel.hidden = panel.dataset.panel !== mode;
         });
       }
+      function getSourceText() {
+        return state.loadedText !== null ? state.loadedText : els.textInput.value;
+      }
       function updateInputMetrics() {
-        const text = els.textInput.value;
+        const text = getSourceText();
         const bytes = new TextEncoder().encode(text).length;
-        els.charCount.textContent = String(text.length);
-        els.byteCount.textContent = String(bytes);
+        els.charCount.textContent = text.length.toLocaleString();
+        els.byteCount.textContent = formatBytes(bytes);
+        if (state.loadedText !== null && state.loadedFileName) {
+          els.loadedFilePill.hidden = false;
+          els.loadedFilePill.textContent = `\u6587\u4EF6: ${state.loadedFileName}`;
+        } else {
+          els.loadedFilePill.hidden = true;
+        }
+      }
+      function formatBytes(bytes) {
+        if (bytes < 1024) {
+          return `${bytes} B`;
+        }
+        if (bytes < 1024 * 1024) {
+          return `${(bytes / 1024).toFixed(1)} KB`;
+        }
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
       }
       function toBase64Url(bytes) {
         let binary = "";
@@ -12708,24 +13237,46 @@
         }
         return streamBytes(bytes, window.DecompressionStream, "gzip");
       }
-      function formatBytes(bytes) {
-        if (bytes < 1024) {
-          return `${bytes} B`;
-        }
-        return `${(bytes / 1024).toFixed(1)} KB`;
-      }
       function createTransferId() {
-        return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.toUpperCase();
+        return `${Date.now().toString(36).slice(-5)}${Math.random().toString(36).slice(2, 5)}`.toUpperCase();
       }
-      function parsePacket(raw) {
+      function tryCreateQr(value, level, maxVersion) {
+        try {
+          const qr = import_qrcode.default.create(value, { errorCorrectionLevel: level, margin: 1 });
+          return qr.version <= maxVersion ? qr : null;
+        } catch (error) {
+          return null;
+        }
+      }
+      function base45Length(byteCount) {
+        return Math.floor(byteCount / 2) * 3 + (byteCount % 2 === 1 ? 2 : 0);
+      }
+      function findMaxFountainBlockSize(transferId, byteLen, maxVersion, ecc) {
+        const worstHeader = `TXTF1:${transferId}:99999:9999:${byteLen}:FFFFFFFF:G:`;
+        let low = 16;
+        let high = 1600;
+        let best = 0;
+        while (low <= high) {
+          const mid = low + high >> 1;
+          const probe = worstHeader + "A".repeat(base45Length(mid));
+          if (tryCreateQr(probe, ecc, maxVersion)) {
+            best = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+        return best;
+      }
+      function parseLegacyPacket(raw) {
         const parts = raw.split("|");
         if (parts.length !== 5 && parts.length !== 6) {
           return null;
         }
-        if (parts[0] !== PROTOCOL && parts[0] !== COMPRESSED_PROTOCOL) {
+        if (parts[0] !== LEGACY_PROTOCOL && parts[0] !== LEGACY_COMPRESSED_PROTOCOL) {
           return null;
         }
-        const isCompressedProtocol = parts[0] === COMPRESSED_PROTOCOL;
+        const isCompressedProtocol = parts[0] === LEGACY_COMPRESSED_PROTOCOL;
         if (isCompressedProtocol && parts.length !== 6 || !isCompressedProtocol && parts.length !== 5) {
           return null;
         }
@@ -12747,177 +13298,242 @@
           payload: isCompressedProtocol ? parts[5] : parts[4]
         };
       }
-      function tryCreateQr(value, level) {
-        try {
-          const qr = import_qrcode.default.create(value, { errorCorrectionLevel: level, margin: 1 });
-          return qr.version <= MAX_QR_VERSION ? qr : null;
-        } catch (error) {
-          return null;
-        }
-      }
-      function createPacketContent(protocol, transferId, index, total, codec, payload) {
-        if (protocol === COMPRESSED_PROTOCOL) {
+      function createLegacyPacketContent(protocol, transferId, index, total, codec, payload) {
+        if (protocol === LEGACY_COMPRESSED_PROTOCOL) {
           return `${protocol}|${transferId}|${index}|${total}|${codec}|${payload}`;
         }
         return `${protocol}|${transferId}|${index}|${total}|${payload}`;
       }
-      function createPacketSet({ encoded, protocol, codec, transferId, compression }) {
-        for (const level of CHUNK_ECC_LEVELS) {
-          let total = 1;
-          let chunkSize = 0;
-          for (let attempt = 0; attempt < 8; attempt += 1) {
-            let low = 1;
-            let high = encoded.length;
-            let best = 0;
-            while (low <= high) {
-              const mid = Math.floor((low + high) / 2);
-              const probe = createPacketContent(protocol, transferId, total, total, codec, encoded.slice(0, mid));
-              if (tryCreateQr(probe, level)) {
-                best = mid;
-                low = mid + 1;
-              } else {
-                high = mid - 1;
-              }
+      function createLegacyPacketSet({ encoded, protocol, codec, transferId, compression, maxVersion, ecc }) {
+        let total = 1;
+        let chunkSize = 0;
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          let low = 1;
+          let high = encoded.length;
+          let best = 0;
+          while (low <= high) {
+            const mid = low + high >> 1;
+            const probe = createLegacyPacketContent(protocol, transferId, total, total, codec, encoded.slice(0, mid));
+            if (tryCreateQr(probe, ecc, maxVersion)) {
+              best = mid;
+              low = mid + 1;
+            } else {
+              high = mid - 1;
             }
-            if (!best) {
-              break;
-            }
-            chunkSize = best;
-            const nextTotal = Math.ceil(encoded.length / chunkSize);
-            if (nextTotal === total) {
-              break;
-            }
-            total = nextTotal;
           }
-          if (!chunkSize) {
-            continue;
+          if (!best) {
+            return null;
           }
-          total = Math.ceil(encoded.length / chunkSize);
-          const packets = [];
-          let valid = true;
-          for (let index = 1; index <= total; index += 1) {
-            const start = (index - 1) * chunkSize;
-            const payload = encoded.slice(start, start + chunkSize);
-            const content = createPacketContent(protocol, transferId, index, total, codec, payload);
-            const qr = tryCreateQr(content, level);
-            if (!qr) {
-              valid = false;
-              break;
-            }
-            packets.push({
-              text: content,
-              index,
-              total,
-              qr,
-              ecc: level,
-              codec,
-              compression
-            });
+          chunkSize = best;
+          const nextTotal = Math.ceil(encoded.length / chunkSize);
+          if (nextTotal === total) {
+            break;
           }
-          if (valid) {
-            return {
-              mode: total === 1 ? "encoded-single" : "chunked",
-              ecc: level,
-              packets,
-              compression
-            };
-          }
+          total = nextTotal;
         }
-        return null;
-      }
-      async function splitIntoPackets(text) {
-        const trimmed = text;
-        for (const level of SINGLE_ECC_LEVELS) {
-          const qr = tryCreateQr(trimmed, level);
-          if (qr) {
-            return {
-              mode: "single",
-              ecc: level,
-              packets: [{ text: trimmed, index: 1, total: 1, qr, ecc: level }]
-            };
-          }
+        total = Math.ceil(encoded.length / chunkSize);
+        const packets = [];
+        for (let index = 1; index <= total; index += 1) {
+          const start = (index - 1) * chunkSize;
+          const payload = encoded.slice(start, start + chunkSize);
+          const text = createLegacyPacketContent(protocol, transferId, index, total, codec, payload);
+          packets.push({ text, index, total, ecc });
         }
-        const rawBytes = new TextEncoder().encode(trimmed);
-        const rawEncoded = toBase64Url(rawBytes);
-        const compressedBytes = await gzipBytes(rawBytes);
-        const compressedEncoded = compressedBytes ? toBase64Url(compressedBytes) : "";
-        const useCompression = compressedBytes && compressedEncoded.length < rawEncoded.length;
-        const transferId = createTransferId();
-        const rawCompression = {
-          enabled: false,
-          originalBytes: rawBytes.length,
-          transferBytes: rawBytes.length,
-          ratio: 1
+        return {
+          mode: "legacy",
+          ecc,
+          packets,
+          k: total,
+          seq: 0,
+          subset: null,
+          subsetPos: 0,
+          compression
         };
-        const gzipCompression = useCompression ? {
-          enabled: true,
-          originalBytes: rawBytes.length,
-          transferBytes: compressedBytes.length,
-          ratio: compressedBytes.length / rawBytes.length
-        } : null;
-        const preferred = useCompression ? createPacketSet({
-          encoded: compressedEncoded,
-          protocol: COMPRESSED_PROTOCOL,
-          codec: CODEC_GZIP,
-          transferId,
-          compression: gzipCompression
-        }) : null;
-        if (preferred) {
-          return preferred;
-        }
-        const fallback = createPacketSet({
-          encoded: rawEncoded,
-          protocol: PROTOCOL,
-          codec: CODEC_RAW,
-          transferId,
-          compression: rawCompression
-        });
-        if (fallback) {
-          return fallback;
-        }
-        throw new Error("\u6587\u672C\u8FC7\u957F\uFF0C\u8D85\u51FA\u5F53\u524D\u4E8C\u7EF4\u7801\u5206\u7247\u4E0A\u9650\u3002");
       }
-      async function renderPacket(index) {
-        const packet = state.packets[index];
-        if (!packet) {
+      async function buildSenderState(text) {
+        const preset = DENSITY_PRESETS[els.densitySelect.value] || DENSITY_PRESETS.balanced;
+        const protocolMode = els.protocolSelect.value;
+        if (text.length <= 600 && tryCreateQr(text, "M", preset.maxVersion)) {
+          return {
+            mode: "single",
+            ecc: "M",
+            packets: [{ text, index: 1, total: 1, ecc: "M" }],
+            k: 1,
+            seq: 0,
+            subset: null,
+            subsetPos: 0,
+            compression: null
+          };
+        }
+        const rawBytes = new TextEncoder().encode(text);
+        const compressedBytes = await gzipBytes(rawBytes);
+        const useGzip = Boolean(compressedBytes && compressedBytes.length < rawBytes.length);
+        const payloadBytes = useGzip ? compressedBytes : rawBytes;
+        const transferId = createTransferId();
+        const compression = {
+          enabled: useGzip,
+          originalBytes: rawBytes.length,
+          transferBytes: payloadBytes.length
+        };
+        if (protocolMode === "fountain") {
+          const blockSize = findMaxFountainBlockSize(transferId, payloadBytes.length, preset.maxVersion, preset.ecc);
+          if (!blockSize) {
+            throw new Error("\u5F53\u524D\u5BC6\u5EA6\u4E0B\u65E0\u6CD5\u751F\u6210\u6709\u6548\u55B7\u6CC9\u5206\u7247\uFF0C\u8BF7\u5C1D\u8BD5\u66F4\u9AD8\u5BC6\u5EA6\u3002");
+          }
+          const encoder = new FountainEncoder(payloadBytes, blockSize, transferId, useGzip ? "G" : "R");
+          return {
+            mode: "fountain",
+            ecc: preset.ecc,
+            presetLabel: preset.label,
+            blockSize,
+            encoder,
+            k: encoder.k,
+            seq: 0,
+            subset: null,
+            subsetPos: 0,
+            compression
+          };
+        }
+        const encoded = toBase64Url(payloadBytes);
+        const legacy = createLegacyPacketSet({
+          encoded,
+          protocol: useGzip ? LEGACY_COMPRESSED_PROTOCOL : LEGACY_PROTOCOL,
+          codec: useGzip ? CODEC_GZIP : CODEC_RAW,
+          transferId,
+          compression,
+          maxVersion: preset.maxVersion,
+          ecc: preset.ecc
+        });
+        if (!legacy) {
+          throw new Error("\u6587\u672C\u8FC7\u957F\uFF0C\u8D85\u51FA\u517C\u5BB9\u6A21\u5F0F\u5206\u7247\u4E0A\u9650\uFF0C\u8BF7\u5207\u6362\u5230\u55B7\u6CC9\u6A21\u5F0F\u3002");
+        }
+        legacy.presetLabel = preset.label;
+        return legacy;
+      }
+      function getCurrentFrameInfo(sender) {
+        if (!sender) {
+          return null;
+        }
+        if (sender.mode === "single") {
+          return {
+            text: sender.packets[0].text,
+            meta: "\u5355\u7801\u76F4\u4F20 \xB7 \u7CFB\u7EDF\u76F8\u673A\u53EF\u76F4\u63A5\u8BC6\u522B",
+            hint: "\u77ED\u6587\u672C\u6A21\u5F0F\uFF1A\u624B\u673A\u626B\u8FD9\u4E00\u5F20\u5C31\u80FD\u76F4\u63A5\u770B\u5230\u5185\u5BB9\u3002",
+            progress: 100
+          };
+        }
+        if (sender.subset && sender.subset.length > 0) {
+          const frameNo = sender.subset[sender.subsetPos];
+          const seq = frameNo - 1;
+          const text = sender.mode === "fountain" ? sender.encoder.encodePacket(seq).text : sender.packets[seq].text;
+          return {
+            text,
+            meta: `\u8865\u53D1\u6A21\u5F0F ${sender.subsetPos + 1}/${sender.subset.length}\uFF08\u7B2C ${frameNo} \u5E27\uFF09`,
+            hint: `\u4EC5\u5FAA\u73AF\u64AD\u53D1\u6307\u5B9A\u7684 ${sender.subset.length} \u4E2A\u5206\u7247\uFF0C\u626B\u5B8C\u540E\u53EF\u70B9\u300C\u6062\u590D\u5168\u91CF\u64AD\u53D1\u300D\u3002`,
+            progress: (sender.subsetPos + 1) / sender.subset.length * 100
+          };
+        }
+        if (sender.mode === "fountain") {
+          const pkt2 = sender.encoder.encodePacket(sender.seq);
+          const isRepair = pkt2.isRepair;
+          const repairNo = sender.seq - sender.k + 1;
+          const meta = isRepair ? `\u55B7\u6CC9\u4FEE\u590D\u5E27 #${repairNo}\uFF08\u539F\u59CB\u5171 ${sender.k} \u5E27\uFF09` : `\u55B7\u6CC9\u539F\u59CB\u5E27 ${sender.seq + 1} / ${sender.k}`;
+          const hint = isRepair ? "\u5DF2\u8FDB\u5165\u81EA\u52A8\u4FEE\u590D\u9636\u6BB5\uFF1A\u624B\u673A\u5982\u679C\u524D\u9762\u6F0F\u626B\u4E86\u51E0\u5F20\uFF0C\u76F4\u63A5\u7EE7\u7EED\u626B\u4FEE\u590D\u5E27\u5373\u53EF\u81EA\u52A8\u8865\u9F50\uFF0C\u65E0\u9700\u56DE\u7B2C1\u5F20\uFF01" : "\u55B7\u6CC9\u6A21\u5F0F\uFF1A\u64AD\u5B8C\u539F\u59CB\u5E27\u540E\u4F1A\u81EA\u52A8\u7EED\u64AD\u4FEE\u590D\u5E27\uFF0C\u6F0F\u626B\u51E0\u5F20\u4E5F\u6CA1\u5173\u7CFB\u3002";
+          const progress = isRepair ? 100 : (sender.seq + 1) / sender.k * 100;
+          return { text: pkt2.text, meta, hint, progress };
+        }
+        const pkt = sender.packets[sender.seq];
+        return {
+          text: pkt.text,
+          meta: `\u5206\u7247 ${pkt.index} / ${pkt.total}`,
+          hint: "\u517C\u5BB9\u6A21\u5F0F\uFF1A\u63A5\u6536\u7AEF\u4F1A\u5C55\u793A\u7F3A\u5931\u5206\u7247\u7F16\u53F7\uFF0C\u6F0F\u626B\u65F6\u53EF\u5728\u4E0B\u65B9\u8F93\u5165\u6846\u53EA\u8865\u53D1\u7F3A\u5931\u5E27\u3002",
+          progress: pkt.index / pkt.total * 100
+        };
+      }
+      async function renderCurrentFrame() {
+        const sender = state.sender;
+        if (!sender) {
           return;
         }
-        state.packetIndex = index;
-        await import_qrcode.default.toCanvas(els.qrCanvas, packet.text, {
-          errorCorrectionLevel: packet.ecc || "M",
-          margin: 1,
-          width: 360,
-          color: {
-            dark: "#0b141f",
-            light: "#f5f1e8"
-          }
-        });
-        const parsedPacket = parsePacket(packet.text);
-        const isSingle = state.packets.length === 1 && !parsedPacket;
-        const isCompressed = parsedPacket?.codec === CODEC_GZIP;
-        els.packetMeta.textContent = isSingle ? "\u5355\u7801\u76F4\u4F20 \xB7 \u7CFB\u7EDF\u76F8\u673A\u53EF\u76F4\u63A5\u8BC6\u522B\u6587\u672C" : `${state.packets.length === 1 ? "\u538B\u7F29\u5355\u7801" : `\u5206\u7247 ${packet.index} / ${packet.total}`}${isCompressed ? " \xB7 gzip" : ""}`;
-        els.packetHint.textContent = isSingle ? "\u77ED\u6587\u672C\u6A21\u5F0F\uFF1A\u624B\u673A\u626B\u8FD9\u4E00\u5F20\u5C31\u80FD\u76F4\u63A5\u770B\u5230\u5185\u5BB9\u3002" : "\u957F\u6587\u672C\u6A21\u5F0F\uFF1A\u624B\u673A\u5728\u63A5\u6536\u9875\u8FDE\u7EED\u626B\u7801\uFF0C\u6536\u9F50\u540E\u81EA\u52A8\u62FC\u63A5\u5E76\u89E3\u7801\u3002";
-        els.prevButton.disabled = index === 0;
-        els.nextButton.disabled = index === state.packets.length - 1;
-        els.copyPacketButton.disabled = false;
+        const frame = getCurrentFrameInfo(sender);
+        if (!frame) {
+          return;
+        }
+        sender.currentText = frame.text;
+        const qrOpts = {
+          errorCorrectionLevel: sender.ecc || "L",
+          margin: 2,
+          width: 440,
+          color: { dark: "#000000", light: "#ffffff" }
+        };
+        await import_qrcode.default.toCanvas(els.qrCanvas, frame.text, qrOpts);
+        if (state.isFullscreen) {
+          await import_qrcode.default.toCanvas(els.fullscreenCanvas, frame.text, { ...qrOpts, width: 640 });
+          els.fullscreenMeta.textContent = frame.meta;
+        }
+        els.packetMeta.textContent = frame.meta;
+        els.packetHint.textContent = frame.hint;
+        els.sendProgress.style.width = `${Math.min(100, Math.max(0, frame.progress))}%`;
+        updateSendButtons();
+      }
+      function updateSendButtons() {
+        const sender = state.sender;
+        const hasSender = Boolean(sender);
+        const canStep = hasSender && sender.mode !== "single";
+        const hasSubset = Boolean(sender?.subset && sender.subset.length > 0);
+        const isPlaying = Boolean(state.autoTimer);
+        els.autoButton.disabled = !canStep;
+        els.autoButton.textContent = isPlaying ? "\u505C\u6B62\u8F6E\u64AD" : "\u81EA\u52A8\u8F6E\u64AD";
+        els.fullscreenAutoButton.textContent = isPlaying ? "\u505C\u6B62\u8F6E\u64AD" : "\u7EE7\u7EED\u8F6E\u64AD";
+        els.prevButton.disabled = !canStep || !hasSubset && sender.seq === 0;
+        els.nextButton.disabled = !canStep || !hasSubset && sender.mode === "legacy" && sender.seq >= sender.k - 1;
+        els.restartButton.disabled = !canStep;
+        els.fullscreenButton.disabled = !hasSender;
+        els.copyPacketButton.disabled = !hasSender;
+        els.resendBox.hidden = !canStep;
+        els.clearResendButton.hidden = !hasSubset;
+      }
+      function stepForward() {
+        const sender = state.sender;
+        if (!sender || sender.mode === "single") {
+          return;
+        }
+        if (sender.subset && sender.subset.length > 0) {
+          sender.subsetPos = (sender.subsetPos + 1) % sender.subset.length;
+        } else if (sender.mode === "fountain") {
+          sender.seq += 1;
+        } else {
+          sender.seq = (sender.seq + 1) % sender.k;
+        }
+        renderCurrentFrame();
+      }
+      function stepBackward() {
+        const sender = state.sender;
+        if (!sender || sender.mode === "single") {
+          return;
+        }
+        if (sender.subset && sender.subset.length > 0) {
+          sender.subsetPos = (sender.subsetPos - 1 + sender.subset.length) % sender.subset.length;
+        } else if (sender.seq > 0) {
+          sender.seq -= 1;
+        }
+        renderCurrentFrame();
       }
       function stopAutoAdvance() {
         if (state.autoTimer) {
           window.clearInterval(state.autoTimer);
           state.autoTimer = null;
-          els.autoButton.textContent = "\u81EA\u52A8\u8F6E\u64AD";
         }
+        updateSendButtons();
       }
       function startAutoAdvance() {
         stopAutoAdvance();
-        if (state.packets.length < 2) {
+        if (!state.sender || state.sender.mode === "single") {
           return;
         }
-        state.autoTimer = window.setInterval(() => {
-          const next = (state.packetIndex + 1) % state.packets.length;
-          renderPacket(next);
-        }, AUTO_ADVANCE_MS);
-        els.autoButton.textContent = "\u505C\u6B62\u8F6E\u64AD";
+        const intervalMs = Math.max(120, Number.parseInt(els.speedSelect.value, 10) || 260);
+        state.autoTimer = window.setInterval(stepForward, intervalMs);
+        updateSendButtons();
       }
       function setToast(message) {
         els.toast.textContent = message;
@@ -12925,85 +13541,188 @@
         window.clearTimeout(setToast.timer);
         setToast.timer = window.setTimeout(() => {
           els.toast.classList.remove("is-visible");
-        }, 2200);
+        }, 2400);
       }
       async function copyText(value, successMessage) {
         await navigator.clipboard.writeText(value);
         setToast(successMessage);
       }
-      function updateSendUi() {
-        const hasPackets = state.packets.length > 0;
-        els.packetMeta.textContent = hasPackets ? els.packetMeta.textContent : "\u7B49\u5F85\u751F\u6210";
-        els.packetHint.textContent = hasPackets ? els.packetHint.textContent : "\u6587\u672C\u4F1A\u81EA\u52A8\u5224\u65AD\u8D70\u5355\u7801\u6216\u5206\u7247\u6A21\u5F0F\u3002";
-        els.prevButton.disabled = !hasPackets || state.packetIndex === 0;
-        els.nextButton.disabled = !hasPackets || state.packetIndex === state.packets.length - 1;
-        els.autoButton.disabled = state.packets.length < 2;
-        els.copyPacketButton.disabled = !hasPackets;
-      }
       async function handleGenerate() {
-        const text = els.textInput.value;
+        const text = getSourceText();
         if (!text.trim()) {
-          setToast("\u5148\u8F93\u5165\u8981\u4F20\u8F93\u7684\u6587\u672C\u3002");
+          setToast("\u5148\u8F93\u5165\u6587\u672C\u6216\u5BFC\u5165\u6587\u4EF6\u3002");
           return;
         }
         stopAutoAdvance();
         try {
           els.generateButton.disabled = true;
           els.generateButton.textContent = "\u751F\u6210\u4E2D...";
-          const result = await splitIntoPackets(text);
-          state.packets = result.packets;
-          state.packetIndex = 0;
-          await renderPacket(0);
-          const compressionText = result.compression?.enabled ? ` \xB7 gzip ${formatBytes(result.compression.originalBytes)} -> ${formatBytes(result.compression.transferBytes)}` : "";
-          els.sendSessionInfo.textContent = result.mode === "single" ? `\u5DF2\u751F\u6210 1 \u5F20\u4E8C\u7EF4\u7801 \xB7 \u7EA0\u9519 ${result.ecc}` : `\u5DF2\u751F\u6210 ${result.packets.length} \u5F20\u4E8C\u7EF4\u7801 \xB7 \u7EA0\u9519 ${result.ecc}${compressionText}`;
-          updateSendUi();
-          setToast(result.mode === "single" ? "\u5DF2\u751F\u6210\u5355\u7801\u3002" : `\u5DF2\u751F\u6210 ${result.packets.length} \u4E2A\u5206\u7247\u3002`);
+          const sender = await buildSenderState(text);
+          state.sender = sender;
+          els.resendInput.value = "";
+          await renderCurrentFrame();
+          const comp = sender.compression?.enabled ? ` \xB7 gzip ${formatBytes(sender.compression.originalBytes)}\u2192${formatBytes(sender.compression.transferBytes)}` : "";
+          if (sender.mode === "single") {
+            els.sendSessionInfo.textContent = "\u5355\u7801\u76F4\u4F20 \xB7 1 \u5F20";
+          } else if (sender.mode === "fountain") {
+            const estSec = Math.ceil(sender.k * (Number.parseInt(els.speedSelect.value, 10) || 260) / 1e3);
+            els.sendSessionInfo.textContent = `\u55B7\u6CC9\u6D41 \xB7 \u539F\u59CB ${sender.k} \u5E27 \xB7 ${sender.presetLabel} \xB7 \u7EA6 ${estSec}s${comp}`;
+          } else {
+            els.sendSessionInfo.textContent = `\u517C\u5BB9\u5206\u7247 \xB7 \u5171 ${sender.k} \u5E27 \xB7 ${sender.presetLabel}${comp}`;
+          }
+          updateSendButtons();
+          setToast(sender.mode === "single" ? "\u5DF2\u751F\u6210\u5355\u7801\u3002" : `\u5DF2\u5C31\u7EEA\uFF1A\u539F\u59CB ${sender.k} \u5E27\uFF08\u70B9\u300C\u81EA\u52A8\u8F6E\u64AD\u300D\u5F00\u59CB\uFF09\u3002`);
         } catch (error) {
           console.error(error);
-          state.packets = [];
-          updateSendUi();
-          setToast(error.message || "\u751F\u6210\u5931\u8D25\uFF0C\u8BF7\u7F29\u77ED\u6587\u672C\u540E\u91CD\u8BD5\u3002");
+          state.sender = null;
+          updateSendButtons();
+          setToast(error.message || "\u751F\u6210\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002");
         } finally {
           els.generateButton.disabled = false;
           els.generateButton.textContent = "\u751F\u6210\u4E8C\u7EF4\u7801";
         }
       }
+      async function handleImportFile(event) {
+        const [file] = event.target.files || [];
+        if (!file) {
+          return;
+        }
+        const text = await file.text();
+        state.loadedText = text;
+        state.loadedFileName = file.name;
+        if (text.length > PREVIEW_LIMIT) {
+          els.textInput.value = `${text.slice(0, PREVIEW_SLICE)}
+
+... [\u5DF2\u5B8C\u6574\u52A0\u8F7D\u6587\u4EF6 ${file.name}\uFF0C\u5171 ${text.length.toLocaleString()} \u5B57\u7B26\uFF0C\u6587\u672C\u6846\u4EC5\u663E\u793A\u524D ${PREVIEW_SLICE} \u5B57\u7B26\u4EE5\u9632\u5361\u987F\uFF1B\u76F4\u63A5\u70B9\u51FB\u300C\u751F\u6210\u4E8C\u7EF4\u7801\u300D\u5373\u53EF\u4F20\u8F93\u5B8C\u6574\u5185\u5BB9]`;
+        } else {
+          els.textInput.value = text;
+        }
+        updateInputMetrics();
+        setToast(`\u5DF2\u5BFC\u5165 ${file.name}\uFF08${formatBytes(new TextEncoder().encode(text).length)}\uFF09`);
+        event.target.value = "";
+      }
+      function formatCompactRanges(nums) {
+        if (!nums.length) {
+          return "";
+        }
+        const ranges = [];
+        let start = nums[0];
+        let prev = nums[0];
+        for (let i = 1; i < nums.length; i += 1) {
+          if (nums[i] === prev + 1) {
+            prev = nums[i];
+          } else {
+            ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+            start = nums[i];
+            prev = nums[i];
+          }
+        }
+        ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+        return ranges.join(",");
+      }
+      function setReceivedOutput(decoded, suffixNote) {
+        state.receivedText = decoded;
+        const byteLen = new TextEncoder().encode(decoded).length;
+        if (decoded.length > PREVIEW_LIMIT) {
+          els.resultOutput.value = `${decoded.slice(0, PREVIEW_SLICE)}
+
+... [\u5DF2\u5B8C\u6574\u63A5\u6536 ${decoded.length.toLocaleString()} \u5B57\u7B26\uFF08${formatBytes(byteLen)}\uFF09\uFF0C\u4E3A\u907F\u514D\u624B\u673A\u5361\u987F\u4EC5\u663E\u793A\u9884\u89C8\uFF0C\u8BF7\u70B9\u51FB\u4E0B\u65B9\u300C\u5BFC\u51FA\u6587\u4EF6\u300D\u6216\u300C\u590D\u5236\u7ED3\u679C\u300D\u83B7\u53D6 100% \u5B8C\u6574\u5185\u5BB9]`;
+        } else {
+          els.resultOutput.value = decoded;
+        }
+        els.resultMeta.textContent = `${suffixNote} \xB7 ${decoded.length.toLocaleString()} \u5B57\u7B26 \xB7 ${formatBytes(byteLen)}`;
+      }
       function resetReceiveState() {
         state.scanSession = null;
         state.lastScanValue = "";
+        state.receivedText = "";
         els.resultOutput.value = "";
         els.resultMeta.textContent = "\u6682\u65E0\u63A5\u6536\u7ED3\u679C";
         els.receiveSessionInfo.textContent = "\u7B49\u5F85\u626B\u7801";
+        els.receiveSessionInfo.classList.remove("is-ok", "is-pulse");
+        els.receiveProgress.style.width = "0%";
+        els.missingBox.hidden = true;
       }
-      function updateSessionUi() {
+      function pulseReceiveBadge() {
+        els.receiveSessionInfo.classList.add("is-pulse");
+        window.clearTimeout(pulseReceiveBadge.timer);
+        pulseReceiveBadge.timer = window.setTimeout(() => {
+          els.receiveSessionInfo.classList.remove("is-pulse");
+        }, 180);
+      }
+      function updateReceiveSessionUi() {
         const session = state.scanSession;
         if (!session) {
           els.receiveSessionInfo.textContent = "\u7B49\u5F85\u626B\u7801";
+          els.receiveProgress.style.width = "0%";
+          els.missingBox.hidden = true;
+          return;
+        }
+        if (session.kind === "fountain") {
+          const dec = session.decoder;
+          const rank = dec.rank;
+          const pct2 = Math.min(100, rank / dec.k * 100);
+          els.receiveProgress.style.width = `${pct2}%`;
+          const remain = Math.max(0, dec.k - rank);
+          els.receiveSessionInfo.classList.toggle("is-ok", dec.isDone());
+          els.receiveSessionInfo.textContent = dec.isDone() ? `\u55B7\u6CC9\u5B8C\u6210 \xB7 ${dec.k}/${dec.k}\uFF08\u5171\u626B ${dec.receivedCount} \u5E27\uFF09` : `\u6709\u6548\u8FDB\u5EA6 ${rank}/${dec.k}\uFF08\u5DF2\u89E3 ${dec.decodedCount} + \u6821\u9A8C ${dec.pendingCount}\uFF0C\u7EA6\u8FD8\u9700 ${remain} \u5E27\uFF09`;
+          const missing2 = dec.missingIndices();
+          if (!dec.isDone() && missing2.length > 0 && dec.receivedCount >= Math.min(dec.k, 5)) {
+            const compact = formatCompactRanges(missing2);
+            els.missingBox.hidden = false;
+            els.missingTitle.textContent = `\u672A\u89E3\u51FA\u539F\u59CB\u5757 ${missing2.length} \u4E2A\uFF08\u7EE7\u7EED\u626B\u7EA6 ${remain} \u5F20\u4FEE\u590D\u5E27\u5373\u53EF\u81EA\u52A8\u8865\u9F50\uFF0C\u4E5F\u53EF\u624B\u52A8\u8865\u53D1\uFF09`;
+            els.missingList.textContent = compact.length > 240 ? `${compact.slice(0, 240)}...` : compact;
+            els.missingList.dataset.full = compact;
+          } else {
+            els.missingBox.hidden = true;
+          }
           return;
         }
         const received = session.parts.filter(Boolean).length;
+        const pct = Math.min(100, received / session.total * 100);
+        els.receiveProgress.style.width = `${pct}%`;
+        els.receiveSessionInfo.classList.toggle("is-ok", received === session.total);
         els.receiveSessionInfo.textContent = `\u4F1A\u8BDD ${session.transferId} \xB7 \u5DF2\u6536 ${received}/${session.total}`;
+        const missing = [];
+        for (let i = 0; i < session.total; i += 1) {
+          if (!session.parts[i]) {
+            missing.push(i + 1);
+          }
+        }
+        if (missing.length > 0 && received > 0) {
+          const compact = formatCompactRanges(missing);
+          els.missingBox.hidden = false;
+          els.missingTitle.textContent = `\u7F3A\u5931 ${missing.length} \u4E2A\u5206\u7247\uFF08\u53EF\u590D\u5236\u5230\u53D1\u9001\u7AEF\u53EA\u8865\u53D1\u8FD9\u4E9B\uFF09`;
+          els.missingList.textContent = compact.length > 240 ? `${compact.slice(0, 240)}...` : compact;
+          els.missingList.dataset.full = compact;
+        } else {
+          els.missingBox.hidden = true;
+        }
       }
-      async function decodePacketPayload(packet, joined) {
-        const bytes = fromBase64Url(joined);
-        if (packet.codec === CODEC_GZIP) {
-          return new TextDecoder().decode(await gunzipBytes(bytes));
+      async function finishFountainSession(session) {
+        try {
+          const rawBytes = session.decoder.assemble();
+          const finalBytes = session.decoder.codec === "G" ? await gunzipBytes(rawBytes) : rawBytes;
+          const decoded = new TextDecoder().decode(finalBytes);
+          setReceivedOutput(decoded, "\u55B7\u6CC9\u89E3\u7801\u5B8C\u6210");
+          updateReceiveSessionUi();
+          setToast(`\u55B7\u6CC9\u89E3\u7801\u5B8C\u6210\uFF08\u5171\u626B ${session.decoder.receivedCount} \u5E27\uFF0C\u5176\u4E2D\u4FEE\u590D\u5E27 ${session.decoder.repairCount} \u5F20\uFF09\u3002`);
+          if (state.stream) {
+            stopCamera();
+          }
+        } catch (error) {
+          console.error(error);
+          setToast(error.message || "\u55B7\u6CC9\u89E3\u7801\u5931\u8D25\uFF0C\u8BF7\u6E05\u7A7A\u540E\u91CD\u626B\u3002");
         }
-        return new TextDecoder().decode(bytes);
       }
-      async function tryAssembleSession() {
-        const session = state.scanSession;
-        if (!session) {
-          return;
-        }
-        if (session.parts.some((part) => !part)) {
-          return;
-        }
+      async function finishLegacySession(session) {
         const joined = session.parts.join("");
         try {
-          const decoded = await decodePacketPayload(session, joined);
-          els.resultOutput.value = decoded;
-          els.resultMeta.textContent = `\u5DF2\u5B8C\u6210\u62FC\u63A5 \xB7 ${decoded.length} \u5B57\u7B26 \xB7 ${new TextEncoder().encode(decoded).length} \u5B57\u8282`;
+          const bytes = fromBase64Url(joined);
+          const finalBytes = session.codec === CODEC_GZIP ? await gunzipBytes(bytes) : bytes;
+          const decoded = new TextDecoder().decode(finalBytes);
+          setReceivedOutput(decoded, "\u62FC\u63A5\u5B8C\u6210");
+          updateReceiveSessionUi();
           setToast(session.codec === CODEC_GZIP ? "\u5DF2\u6536\u9F50\u5E76\u89E3\u538B\u3002" : "\u5DF2\u6536\u9F50\u5168\u90E8\u5206\u7247\u3002");
           if (state.stream) {
             stopCamera();
@@ -13022,77 +13741,109 @@
           if (state.lastScanValue === raw) {
             state.lastScanValue = "";
           }
-        }, 1200);
-        const packet = parsePacket(raw);
-        if (!packet) {
-          els.resultOutput.value = raw;
-          els.resultMeta.textContent = `\u5355\u7801\u6587\u672C \xB7 ${raw.length} \u5B57\u7B26 \xB7 ${new TextEncoder().encode(raw).length} \u5B57\u8282`;
-          els.receiveSessionInfo.textContent = "\u5DF2\u6536\u5230\u5355\u7801\u6587\u672C";
-          setToast("\u6536\u5230\u5355\u7801\u6587\u672C\u3002");
-          if (state.stream) {
-            stopCamera();
+        }, 450);
+        const fPacket = parseFountainPacket(raw);
+        if (fPacket) {
+          if (!state.scanSession || state.scanSession.kind !== "fountain" || state.scanSession.transferId !== fPacket.transferId) {
+            state.scanSession = {
+              kind: "fountain",
+              transferId: fPacket.transferId,
+              decoder: new FountainDecoder(fPacket)
+            };
+          }
+          const res = state.scanSession.decoder.addPacket(fPacket);
+          if (res.added) {
+            pulseReceiveBadge();
+            updateReceiveSessionUi();
+          }
+          if (res.done) {
+            await finishFountainSession(state.scanSession);
           }
           return;
         }
-        if (!state.scanSession || state.scanSession.transferId !== packet.transferId) {
-          state.scanSession = {
-            transferId: packet.transferId,
-            total: packet.total,
-            codec: packet.codec,
-            parts: new Array(packet.total).fill("")
-          };
+        const packet = parseLegacyPacket(raw);
+        if (packet) {
+          if (!state.scanSession || state.scanSession.kind !== "legacy" || state.scanSession.transferId !== packet.transferId || state.scanSession.total !== packet.total || state.scanSession.codec !== packet.codec) {
+            state.scanSession = {
+              kind: "legacy",
+              transferId: packet.transferId,
+              total: packet.total,
+              codec: packet.codec,
+              parts: new Array(packet.total).fill("")
+            };
+          }
+          const isNew = !state.scanSession.parts[packet.index - 1];
+          state.scanSession.parts[packet.index - 1] = packet.payload;
+          if (isNew) {
+            pulseReceiveBadge();
+          }
+          updateReceiveSessionUi();
+          if (!state.scanSession.parts.some((p) => !p)) {
+            await finishLegacySession(state.scanSession);
+          }
+          return;
         }
-        if (state.scanSession.total !== packet.total || state.scanSession.codec !== packet.codec) {
-          state.scanSession = {
-            transferId: packet.transferId,
-            total: packet.total,
-            codec: packet.codec,
-            parts: new Array(packet.total).fill("")
-          };
+        setReceivedOutput(raw, "\u5355\u7801\u6587\u672C");
+        els.receiveSessionInfo.textContent = "\u5DF2\u6536\u5230\u5355\u7801\u6587\u672C";
+        els.receiveSessionInfo.classList.add("is-ok");
+        els.receiveProgress.style.width = "100%";
+        els.missingBox.hidden = true;
+        setToast("\u6536\u5230\u5355\u7801\u6587\u672C\u3002");
+        if (state.stream) {
+          stopCamera();
         }
-        state.scanSession.parts[packet.index - 1] = packet.payload;
-        updateSessionUi();
-        await tryAssembleSession();
       }
-      async function decodeBitmapWithNative(bitmapSource) {
+      function getBarcodeDetector() {
         if (!("BarcodeDetector" in window)) {
           return null;
         }
-        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
-        const result = await detector.detect(bitmapSource);
-        return result[0]?.rawValue || null;
-      }
-      function decodeImageDataWithJsQr(imageData) {
-        const code = (0, import_jsqr.default)(imageData.data, imageData.width, imageData.height, {
-          inversionAttempts: "attemptBoth"
-        });
-        return code?.data || null;
+        if (!state.cachedDetector) {
+          state.cachedDetector = new window.BarcodeDetector({ formats: ["qr_code"] });
+        }
+        return state.cachedDetector;
       }
       async function decodeFromCanvas(canvas) {
-        try {
-          const nativeValue = await decodeBitmapWithNative(canvas);
-          if (nativeValue) {
-            return nativeValue;
+        const detector = getBarcodeDetector();
+        if (detector) {
+          try {
+            const result = await detector.detect(canvas);
+            if (result[0]?.rawValue) {
+              return result[0].rawValue;
+            }
+          } catch (error) {
+            console.warn("BarcodeDetector failed", error);
           }
-        } catch (error) {
-          console.warn("BarcodeDetector decode failed", error);
         }
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        return decodeImageDataWithJsQr(imageData);
+        const code = (0, import_jsqr.default)(imageData.data, imageData.width, imageData.height, {
+          inversionAttempts: "dontInvert"
+        });
+        return code?.data || null;
       }
       async function scanVideoFrame() {
+        if (state.scanInFlight || !state.stream) {
+          return;
+        }
         const { video, captureCanvas } = els;
         if (!video.videoWidth || !video.videoHeight) {
           return;
         }
-        const ctx = captureCanvas.getContext("2d", { willReadFrequently: true });
-        captureCanvas.width = video.videoWidth;
-        captureCanvas.height = video.videoHeight;
-        ctx.drawImage(video, 0, 0, captureCanvas.width, captureCanvas.height);
-        const value = await decodeFromCanvas(captureCanvas);
-        if (value) {
-          await consumeDecodedText(value);
+        state.scanInFlight = true;
+        try {
+          const ctx = captureCanvas.getContext("2d", { willReadFrequently: true });
+          captureCanvas.width = video.videoWidth;
+          captureCanvas.height = video.videoHeight;
+          ctx.drawImage(video, 0, 0, captureCanvas.width, captureCanvas.height);
+          const value = await decodeFromCanvas(captureCanvas);
+          if (value) {
+            await consumeDecodedText(value);
+          }
+        } finally {
+          state.scanInFlight = false;
+          if (state.stream) {
+            state.scanTimer = window.setTimeout(scanVideoFrame, 80);
+          }
         }
       }
       async function startCamera() {
@@ -13101,18 +13852,20 @@
         }
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: "environment" } },
+            video: {
+              facingMode: { ideal: "environment" },
+              width: { ideal: 1280 },
+              height: { ideal: 720 }
+            },
             audio: false
           });
           state.stream = stream;
           els.video.srcObject = stream;
           await els.video.play();
-          els.cameraStatus.textContent = "\u6444\u50CF\u5934\u5DF2\u542F\u52A8\uFF0C\u63A5\u6536\u9875\u4F1A\u81EA\u52A8\u8BC6\u522B\u4E8C\u7EF4\u7801\u3002";
+          els.cameraStatus.textContent = "\u6444\u50CF\u5934\u5DF2\u542F\u52A8\uFF08\u9AD8\u901F\u8FDE\u7EED\u626B\u63CF\u4E2D\uFF09";
           els.stopCameraButton.disabled = false;
           els.startCameraButton.disabled = true;
-          state.scanTimer = window.setInterval(() => {
-            scanVideoFrame();
-          }, 280);
+          scanVideoFrame();
         } catch (error) {
           console.error(error);
           els.cameraStatus.textContent = "\u65E0\u6CD5\u6253\u5F00\u6444\u50CF\u5934\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u6743\u9650\uFF0C\u6216\u6539\u7528\u56FE\u7247\u8BC6\u522B\u3002";
@@ -13120,9 +13873,10 @@
       }
       function stopCamera() {
         if (state.scanTimer) {
-          window.clearInterval(state.scanTimer);
+          window.clearTimeout(state.scanTimer);
           state.scanTimer = null;
         }
+        state.scanInFlight = false;
         if (state.stream) {
           state.stream.getTracks().forEach((track) => track.stop());
           state.stream = null;
@@ -13132,66 +13886,96 @@
         els.stopCameraButton.disabled = true;
         els.startCameraButton.disabled = false;
       }
-      async function decodeImageFile() {
-        const [file] = els.imageInput.files || [];
-        if (!file) {
-          setToast("\u5148\u9009\u62E9\u4E00\u5F20\u4E8C\u7EF4\u7801\u56FE\u7247\u3002");
+      async function decodeImageFiles() {
+        const files = Array.from(els.imageInput.files || []);
+        if (!files.length) {
+          setToast("\u5148\u9009\u62E9\u4E00\u5F20\u6216\u591A\u5F20\u4E8C\u7EF4\u7801\u56FE\u7247\u3002");
           return;
         }
-        const bitmap = await createImageBitmap(file);
-        const canvas = els.captureCanvas;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        canvas.width = bitmap.width;
-        canvas.height = bitmap.height;
-        ctx.drawImage(bitmap, 0, 0);
-        const value = await decodeFromCanvas(canvas);
-        if (!value) {
-          setToast("\u8FD9\u5F20\u56FE\u7247\u91CC\u6CA1\u6709\u8BC6\u522B\u5230\u4E8C\u7EF4\u7801\u3002");
-          return;
+        let okCount = 0;
+        for (const file of files) {
+          const bitmap = await createImageBitmap(file);
+          const canvas = els.captureCanvas;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          ctx.drawImage(bitmap, 0, 0);
+          const value = await decodeFromCanvas(canvas);
+          if (value) {
+            okCount += 1;
+            await consumeDecodedText(value);
+          }
         }
-        await consumeDecodedText(value);
-        setToast("\u56FE\u7247\u8BC6\u522B\u5B8C\u6210\u3002");
+        setToast(okCount ? `\u6210\u529F\u8BC6\u522B ${okCount}/${files.length} \u5F20\u56FE\u7247\u3002` : "\u6240\u9009\u56FE\u7247\u4E2D\u672A\u8BC6\u522B\u5230\u4E8C\u7EF4\u7801\u3002");
       }
       function downloadResult() {
-        const text = els.resultOutput.value;
+        const text = state.receivedText || els.resultOutput.value;
         if (!text) {
           setToast("\u5F53\u524D\u6CA1\u6709\u53EF\u5BFC\u51FA\u7684\u6587\u672C\u3002");
           return;
         }
-        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const isJson = text.trimStart().startsWith("{") || text.trimStart().startsWith("[");
+        const blob = new Blob([text], { type: isJson ? "application/json;charset=utf-8" : "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "received-text.txt";
+        link.download = isJson ? "received-data.json" : "received-text.txt";
         link.click();
         URL.revokeObjectURL(url);
+      }
+      function openFullscreen() {
+        if (!state.sender) {
+          return;
+        }
+        state.isFullscreen = true;
+        els.fullscreenOverlay.hidden = false;
+        renderCurrentFrame();
+      }
+      function closeFullscreen() {
+        state.isFullscreen = false;
+        els.fullscreenOverlay.hidden = true;
       }
       function bindEvents() {
         els.modeButtons.forEach((button) => {
           button.addEventListener("click", () => setActiveMode(button.dataset.mode));
         });
-        els.textInput.addEventListener("input", updateInputMetrics);
+        els.textInput.addEventListener("input", () => {
+          state.loadedText = null;
+          state.loadedFileName = "";
+          updateInputMetrics();
+        });
+        els.importFileButton.addEventListener("click", () => els.textFileInput.click());
+        els.textFileInput.addEventListener("change", handleImportFile);
         els.generateButton.addEventListener("click", handleGenerate);
         els.clearInputButton.addEventListener("click", () => {
+          state.loadedText = null;
+          state.loadedFileName = "";
           els.textInput.value = "";
           updateInputMetrics();
-          state.packets = [];
-          state.packetIndex = 0;
+          state.sender = null;
           stopAutoAdvance();
-          const ctx = els.qrCanvas.getContext("2d");
-          ctx.clearRect(0, 0, els.qrCanvas.width, els.qrCanvas.height);
-          updateSendUi();
+          els.qrCanvas.getContext("2d").clearRect(0, 0, els.qrCanvas.width, els.qrCanvas.height);
+          els.packetMeta.textContent = "\u7B49\u5F85\u751F\u6210";
           els.sendSessionInfo.textContent = "\u7B49\u5F85\u751F\u6210";
+          els.sendProgress.style.width = "0%";
+          els.resendInput.value = "";
+          updateSendButtons();
         });
-        els.prevButton.addEventListener("click", () => {
-          if (state.packetIndex > 0) {
-            renderPacket(state.packetIndex - 1);
+        els.speedSelect.addEventListener("change", () => {
+          if (state.autoTimer) {
+            startAutoAdvance();
+            setToast(`\u8F6E\u64AD\u901F\u5EA6\u5DF2\u5207\u6362\u4E3A ${els.speedSelect.value}ms`);
           }
         });
-        els.nextButton.addEventListener("click", () => {
-          if (state.packetIndex < state.packets.length - 1) {
-            renderPacket(state.packetIndex + 1);
+        els.prevButton.addEventListener("click", stepBackward);
+        els.nextButton.addEventListener("click", stepForward);
+        els.restartButton.addEventListener("click", () => {
+          if (!state.sender) {
+            return;
           }
+          state.sender.seq = 0;
+          state.sender.subsetPos = 0;
+          renderCurrentFrame();
         });
         els.autoButton.addEventListener("click", () => {
           if (state.autoTimer) {
@@ -13200,23 +13984,65 @@
             startAutoAdvance();
           }
         });
+        els.fullscreenAutoButton.addEventListener("click", () => {
+          if (state.autoTimer) {
+            stopAutoAdvance();
+          } else {
+            startAutoAdvance();
+          }
+        });
+        els.fullscreenButton.addEventListener("click", openFullscreen);
+        els.fullscreenCloseButton.addEventListener("click", closeFullscreen);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && state.isFullscreen) {
+            closeFullscreen();
+          }
+        });
         els.copyPacketButton.addEventListener("click", async () => {
-          const packet = state.packets[state.packetIndex];
-          if (!packet) {
+          if (state.sender?.currentText) {
+            await copyText(state.sender.currentText, "\u5F53\u524D\u4E8C\u7EF4\u7801\u5E27\u5185\u5BB9\u5DF2\u590D\u5236\u3002");
+          }
+        });
+        els.applyResendButton.addEventListener("click", () => {
+          if (!state.sender) {
             return;
           }
-          await copyText(packet.text, "\u5F53\u524D\u4E8C\u7EF4\u7801\u5185\u5BB9\u5DF2\u590D\u5236\u3002");
+          const list = parseFrameSelection(els.resendInput.value, state.sender.k);
+          if (!list.length) {
+            setToast(`\u672A\u89E3\u6790\u5230\u6709\u6548\u5206\u7247\u53F7\uFF08\u8303\u56F4 1-${state.sender.k}\uFF09\u3002`);
+            return;
+          }
+          state.sender.subset = list;
+          state.sender.subsetPos = 0;
+          renderCurrentFrame();
+          setToast(`\u5DF2\u5207\u6362\u5230\u8865\u53D1\u6A21\u5F0F\uFF1A\u4EC5\u64AD\u53D1 ${list.length} \u4E2A\u5206\u7247\u3002`);
+        });
+        els.clearResendButton.addEventListener("click", () => {
+          if (!state.sender) {
+            return;
+          }
+          state.sender.subset = null;
+          state.sender.subsetPos = 0;
+          renderCurrentFrame();
+          setToast("\u5DF2\u6062\u590D\u5168\u91CF\u64AD\u53D1\u3002");
+        });
+        els.copyMissingButton.addEventListener("click", async () => {
+          const full = els.missingList.dataset.full || els.missingList.textContent;
+          if (full) {
+            await copyText(full, "\u7F3A\u5931\u5206\u7247\u7F16\u53F7\u5DF2\u590D\u5236\u3002");
+          }
         });
         els.startCameraButton.addEventListener("click", startCamera);
         els.stopCameraButton.addEventListener("click", stopCamera);
-        els.imageDecodeButton.addEventListener("click", decodeImageFile);
+        els.imageDecodeButton.addEventListener("click", decodeImageFiles);
         els.clearReceiveButton.addEventListener("click", resetReceiveState);
         els.copyResultButton.addEventListener("click", async () => {
-          if (!els.resultOutput.value) {
+          const text = state.receivedText || els.resultOutput.value;
+          if (!text) {
             setToast("\u5F53\u524D\u6CA1\u6709\u53EF\u590D\u5236\u7684\u6587\u672C\u3002");
             return;
           }
-          await copyText(els.resultOutput.value, "\u7ED3\u679C\u5DF2\u590D\u5236\u3002");
+          await copyText(text, "\u5B8C\u6574\u7ED3\u679C\u5DF2\u590D\u5236\u3002");
         });
         els.downloadResultButton.addEventListener("click", downloadResult);
         document.addEventListener("visibilitychange", () => {
@@ -13228,7 +14054,7 @@
       function init() {
         bindEvents();
         updateInputMetrics();
-        updateSendUi();
+        updateSendButtons();
         resetReceiveState();
         setActiveMode(isMobileDevice() ? "receive" : "send");
       }

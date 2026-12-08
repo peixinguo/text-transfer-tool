@@ -8,7 +8,7 @@
     :root {
       --bg: #efe4d2;
       --paper: #f7f2e8;
-      --panel: rgba(247, 242, 232, 0.84);
+      --panel: rgba(247, 242, 232, 0.86);
       --ink: #0b141f;
       --muted: #5e665f;
       --line: rgba(11, 20, 31, 0.12);
@@ -31,15 +31,13 @@
       font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
     }
 
-    body {
-      padding: 28px;
-    }
+    body { padding: 24px; }
 
     .shell {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -52,19 +50,17 @@
     }
 
     .hero {
-      min-height: calc(100svh - 56px);
-      border-radius: 32px;
-      padding: 34px;
+      border-radius: 30px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 20px;
       position: sticky;
-      top: 28px;
+      top: 24px;
       overflow: hidden;
     }
 
-    .hero::before,
-    .hero::after {
+    .hero::before, .hero::after {
       content: "";
       position: absolute;
       border-radius: 999px;
@@ -72,26 +68,22 @@
     }
 
     .hero::before {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(213, 92, 47, 0.22), transparent 68%);
-      right: -140px;
-      top: -90px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(213, 92, 47, 0.2), transparent 68%);
+      right: -120px; top: -80px;
     }
 
     .hero::after {
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(45, 106, 79, 0.18), transparent 70%);
-      left: -110px;
-      bottom: -120px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(45, 106, 79, 0.16), transparent 70%);
+      left: -100px; bottom: -100px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.06);
       color: var(--muted);
@@ -100,28 +92,23 @@
       font-size: 12px;
     }
 
-    h1 {
-      margin: 20px 0 10px;
-      max-width: 9ch;
-      font-size: clamp(48px, 7vw, 96px);
-      line-height: 0.96;
-      letter-spacing: -0.05em;
-    }
-
-    .hero-copy {
-      max-width: 24rem;
-      font-size: 17px;
-      line-height: 1.7;
-      color: rgba(11, 20, 31, 0.72);
+    .hero-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
     }
 
     .mode-switch {
-      display: inline-flex;
-      gap: 10px;
+      display: flex;
+      gap: 8px;
       padding: 6px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.05);
-      margin-top: 22px;
+      position: relative;
+      z-index: 1;
     }
 
     .mode-switch button,
@@ -133,53 +120,24 @@
       border: 0;
       cursor: pointer;
       font: inherit;
-      transition: transform 180ms ease, background 180ms ease, color 180ms ease, opacity 180ms ease;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease, opacity 160ms ease;
     }
 
     .mode-switch button {
+      flex: 1;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       color: var(--muted);
       background: transparent;
+      font-weight: 600;
     }
 
     .mode-switch button.is-active {
       background: var(--ink);
       color: var(--paper);
-      transform: translateY(-1px);
     }
 
-    .hero-grid {
-      margin-top: 36px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat {
-      padding: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 26px;
-      margin-bottom: 6px;
-      letter-spacing: -0.04em;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .workspace {
-      display: grid;
-      gap: 20px;
-    }
+    .workspace { display: grid; gap: 20px; }
 
     .panel {
       border-radius: var(--radius);
@@ -189,67 +147,91 @@
     .panel-header {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      align-items: end;
-      margin-bottom: 18px;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .panel h2 {
       margin: 0;
-      font-size: 26px;
+      font-size: 24px;
       letter-spacing: -0.04em;
     }
 
-    .panel p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .metric-row,
-    .button-row,
-    .meta-row {
+    .metric-row, .button-row, .meta-row, .control-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 12px;
+      gap: 8px 10px;
       align-items: center;
     }
 
     .meta-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 6px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: rgba(11, 20, 31, 0.06);
       color: var(--muted);
       font-size: 13px;
     }
 
-    textarea,
-    .output,
-    .video-frame {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: rgba(255, 251, 245, 0.72);
-      border-radius: 22px;
+    .meta-pill.is-ok {
+      background: rgba(45, 106, 79, 0.14);
+      color: var(--accent-2);
+      font-weight: 600;
     }
 
-    textarea,
-    .output {
-      min-height: 220px;
-      padding: 18px 20px;
+    .meta-pill.is-pulse {
+      background: rgba(45, 106, 79, 0.24);
+      color: var(--accent-2);
+    }
+
+    textarea, .output, .video-frame {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 245, 0.76);
+      border-radius: 20px;
+    }
+
+    textarea, .output {
+      min-height: 150px;
+      padding: 14px 16px;
       resize: vertical;
-      font: 500 15px/1.7 "SF Mono", "Roboto Mono", "Menlo", monospace;
+      font: 500 14px/1.6 "SF Mono", "Roboto Mono", "Menlo", monospace;
       color: var(--ink);
     }
 
-    textarea:focus,
-    .button:focus,
-    .secondary-button:focus,
-    .ghost-button:focus,
-    button:focus,
-    input:focus {
+    .control-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 20, 31, 0.05);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .control-field select,
+    .inline-input {
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 245, 0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .inline-input {
+      min-width: 190px;
+      flex: 1 1 190px;
+      font-family: "SF Mono", "Roboto Mono", "Menlo", monospace;
+    }
+
+    textarea:focus, button:focus, input:focus, select:focus {
       outline: 2px solid rgba(213, 92, 47, 0.45);
       outline-offset: 2px;
     }
@@ -257,106 +239,154 @@
     .button, .secondary-button, .ghost-button,
     input[type="file"]::file-selector-button {
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
     }
 
-    .button {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .secondary-button {
-      background: var(--accent);
-      color: #fff8f2;
-    }
-
-    .ghost-button,
-    input[type="file"]::file-selector-button {
-      background: rgba(11, 20, 31, 0.06);
+    .button { background: var(--ink); color: var(--paper); }
+    .secondary-button { background: var(--accent); color: #fff8f2; }
+    .ghost-button, input[type="file"]::file-selector-button {
+      background: rgba(11, 20, 31, 0.07);
       color: var(--ink);
     }
 
-    .button:hover,
-    .secondary-button:hover,
-    .ghost-button:hover,
-    .mode-switch button:hover,
-    input[type="file"]::file-selector-button:hover {
+    .button:hover, .secondary-button:hover, .ghost-button:hover,
+    .mode-switch button:hover, input[type="file"]::file-selector-button:hover {
       transform: translateY(-1px);
     }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none !important;
-    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
 
     .qr-stage {
       display: grid;
-      grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
+      grid-template-columns: minmax(280px, 468px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
       margin-top: 18px;
     }
 
     .qr-frame {
-      background: #f5f1e8;
-      border-radius: 26px;
+      background: #ffffff;
+      border-radius: 24px;
       border: 1px solid rgba(11, 20, 31, 0.1);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 392px;
+      min-height: 360px;
     }
 
     #qr-canvas {
       max-width: 100%;
       height: auto;
-      border-radius: 16px;
+      border-radius: 8px;
+      image-rendering: pixelated;
     }
 
-    .callout {
-      padding: 18px 0 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(11, 20, 31, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 160ms ease;
+    }
+
+    .missing-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(213, 92, 47, 0.08);
+      border: 1px solid rgba(213, 92, 47, 0.22);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      display: grid;
+      gap: 8px;
+    }
+
+    .missing-list {
+      font-family: "SF Mono", "Roboto Mono", "Menlo", monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: rgba(11, 20, 31, 0.8);
+    }
+
+    .resend-box {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(11, 20, 31, 0.04);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
     }
 
     .video-frame {
       aspect-ratio: 4 / 3;
+      max-height: 380px;
       object-fit: cover;
       background: linear-gradient(135deg, rgba(11, 20, 31, 0.12), rgba(11, 20, 31, 0.03));
     }
 
-    .stack {
-      display: grid;
-      gap: 14px;
-    }
-
-    .output {
-      min-height: 180px;
-    }
+    .stack { display: grid; gap: 12px; }
 
     .support-note {
+      margin: 0;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.6;
     }
 
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .fullscreen-overlay canvas {
+      max-width: min(88vw, 80vh);
+      max-height: 80vh;
+      width: auto !important;
+      height: auto !important;
+      image-rendering: pixelated;
+    }
+
+    .fullscreen-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 28px;
+      bottom: 24px;
       transform: translate(-50%, 14px);
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      background: rgba(11, 20, 31, 0.9);
+      background: rgba(11, 20, 31, 0.92);
       color: var(--paper);
       opacity: 0;
       pointer-events: none;
       transition: opacity 180ms ease, transform 180ms ease;
       box-shadow: 0 10px 30px rgba(11, 20, 31, 0.2);
+      z-index: 200;
     }
 
     .toast.is-visible {
@@ -367,36 +397,30 @@
     [hidden] { display: none !important; }
 
     @media (max-width: 1024px) {
-      body { padding: 16px; }
+      body { padding: 14px; }
       .shell { grid-template-columns: 1fr; }
-      .hero {
-        min-height: auto;
-        position: relative;
-        top: 0;
-      }
+      .hero { position: relative; top: 0; padding: 18px 20px; }
       .qr-stage { grid-template-columns: 1fr; }
+      .qr-frame { min-height: 300px; }
     }
 
     @media (max-width: 640px) {
-      .hero, .panel { padding: 20px; border-radius: 24px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      h1 { font-size: clamp(42px, 18vw, 72px); }
-      .panel-header { align-items: start; flex-direction: column; }
-      .mode-switch { width: 100%; justify-content: space-between; }
-      .mode-switch button { flex: 1; text-align: center; }
+      .panel { padding: 18px; border-radius: 22px; }
+      .mode-switch { width: 100%; }
     }
   </style>
 </head>
 <body>
   <main class="shell">
     <section class="hero">
-      <div>
-        <div class="eyebrow">TXT QR / offline relay</div>
-        <div class="mode-switch" aria-label="模式切换">
-          <button type="button" data-mode="send" class="is-active">发送</button>
-          <button type="button" data-mode="receive">接收</button>
-        </div>
+      <div class="eyebrow">TXT QR v2 · Fountain + Base45</div>
+      <div class="mode-switch" aria-label="模式切换">
+        <button type="button" data-mode="send" class="is-active">发送</button>
+        <button type="button" data-mode="receive">接收</button>
       </div>
+      <p class="hero-note">
+        <strong>喷泉模式（默认）</strong>：先播 1..K 原始帧，播完后自动续播修复帧。手机中途漏扫任意几张，只需继续多扫几张修复帧即可自动解出完整内容，无需重头再扫。
+      </p>
     </section>
 
     <section class="workspace">
@@ -406,31 +430,76 @@
           <div class="metric-row">
             <span class="meta-pill">字符 <strong id="char-count">0</strong></span>
             <span class="meta-pill">字节 <strong id="byte-count">0</strong></span>
+            <span class="meta-pill" id="loaded-file-pill" hidden></span>
           </div>
         </div>
 
-        <textarea id="text-input" placeholder="粘贴要传输的文本。"></textarea>
+        <textarea id="text-input" placeholder="粘贴要传输的文本，或点击下方「导入文件」直接读取大 JSON / TXT 文件。"></textarea>
 
-        <div class="button-row" style="margin-top:16px;">
+        <div class="control-bar" style="margin-top:12px;">
+          <label class="control-field">
+            模式
+            <select id="protocol-select">
+              <option value="fountain" selected>喷泉模式（漏扫自动修复）</option>
+              <option value="legacy">兼容分片（旧版 TXTQR2）</option>
+            </select>
+          </label>
+          <label class="control-field">
+            密度
+            <select id="density-select">
+              <option value="safe">稳健（V14 · 纠错M）</option>
+              <option value="balanced" selected>标准（V18 · 纠错L）</option>
+              <option value="dense">高密（V22 · 纠错L，张数最少）</option>
+            </select>
+          </label>
+          <label class="control-field">
+            轮播速度
+            <select id="speed-select">
+              <option value="180">极速 180ms</option>
+              <option value="260" selected>快速 260ms</option>
+              <option value="380">标准 380ms</option>
+              <option value="550">稳妥 550ms</option>
+              <option value="750">慢速 750ms</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row" style="margin-top:12px;">
           <button type="button" class="secondary-button" id="generate-button">生成二维码</button>
+          <button type="button" class="ghost-button" id="import-file-button">导入文件</button>
+          <input id="text-file-input" type="file" accept=".txt,.json,.csv,.md,.log,text/*" hidden>
           <button type="button" class="ghost-button" id="clear-input-button">清空</button>
         </div>
 
         <div class="qr-stage">
           <div class="qr-frame">
-            <canvas id="qr-canvas" width="360" height="360"></canvas>
+            <canvas id="qr-canvas" width="440" height="440"></canvas>
           </div>
           <div class="stack">
             <div class="meta-row">
               <span class="meta-pill" id="packet-meta">等待生成</span>
               <span class="meta-pill" id="session-info">等待生成</span>
             </div>
-            <p id="packet-hint" class="support-note" hidden></p>
+            <div class="progress-track">
+              <div class="progress-fill" id="send-progress"></div>
+            </div>
+            <p id="packet-hint" class="support-note">支持 Base45 高密编码、实时调速与全屏放大显示。</p>
             <div class="button-row">
+              <button type="button" class="button" id="auto-button" disabled>自动轮播</button>
               <button type="button" class="ghost-button" id="prev-button" disabled>上一张</button>
               <button type="button" class="ghost-button" id="next-button" disabled>下一张</button>
-              <button type="button" class="button" id="auto-button" disabled>自动轮播</button>
-              <button type="button" class="ghost-button" id="copy-packet-button" disabled>复制内容</button>
+              <button type="button" class="ghost-button" id="restart-button" disabled>回第1张</button>
+              <button type="button" class="ghost-button" id="fullscreen-button" disabled>放大全屏</button>
+              <button type="button" class="ghost-button" id="copy-packet-button" disabled>复制当前帧</button>
+            </div>
+
+            <div class="resend-box" id="resend-box" hidden>
+              <span class="support-note"><strong>指定分片补发</strong>（可选，输入缺失编号，如 <code>12,88,203-205</code>）：</span>
+              <div class="button-row">
+                <input id="resend-input" class="inline-input" type="text" placeholder="例如：12, 45, 88-92">
+                <button type="button" class="ghost-button" id="apply-resend-button">只播指定分片</button>
+                <button type="button" class="ghost-button" id="clear-resend-button" hidden>恢复全量播发</button>
+              </div>
             </div>
           </div>
         </div>
@@ -451,7 +520,7 @@
           <div class="button-row">
             <button type="button" class="secondary-button" id="start-camera-button">启动摄像头</button>
             <button type="button" class="ghost-button" id="stop-camera-button" disabled>停止摄像头</button>
-            <input id="image-input" type="file" accept="image/*">
+            <input id="image-input" type="file" accept="image/*" multiple>
             <button type="button" class="ghost-button" id="image-decode-button">识别图片</button>
           </div>
 
@@ -460,17 +529,38 @@
             <span class="meta-pill" id="session-info-receive">等待扫码</span>
           </div>
 
+          <div class="progress-track">
+            <div class="progress-fill" id="receive-progress"></div>
+          </div>
+
+          <div class="missing-box" id="missing-box" hidden>
+            <div class="button-row" style="justify-content:space-between;">
+              <strong id="missing-title">缺失分片</strong>
+              <button type="button" class="ghost-button" id="copy-missing-button" style="padding:5px 12px;font-size:12px;">复制缺失编号</button>
+            </div>
+            <div class="missing-list" id="missing-list"></div>
+          </div>
+
           <textarea id="result-output" class="output" readonly placeholder="收到的文本会显示在这里。"></textarea>
 
           <div class="button-row">
             <button type="button" class="button" id="copy-result-button">复制结果</button>
-            <button type="button" class="ghost-button" id="download-result-button">导出 txt</button>
+            <button type="button" class="ghost-button" id="download-result-button">导出文件</button>
             <button type="button" class="ghost-button" id="clear-receive-button">清空</button>
           </div>
         </div>
       </section>
     </section>
   </main>
+
+  <div class="fullscreen-overlay" id="fullscreen-overlay" hidden>
+    <canvas id="fullscreen-canvas" width="640" height="640"></canvas>
+    <div class="fullscreen-bar">
+      <span class="meta-pill" id="fullscreen-meta">等待生成</span>
+      <button type="button" class="button" id="fullscreen-auto-button">停止轮播</button>
+      <button type="button" class="ghost-button" id="fullscreen-close-button">退出全屏 (Esc)</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
